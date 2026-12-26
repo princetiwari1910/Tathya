@@ -8,18 +8,18 @@
 
 /* Brand design tokens */
 @theme {
-  --color-ink: #17144F;
+  --color-ink: #070f12;
   --color-ink-80: rgba(23, 20, 79, 0.8);
   --color-ink-10: rgba(23, 20, 79, 0.1);
-  --color-paper: #EDF0F7;
+  --color-paper: #f5faf8;
   --color-paper-dark: #D8DCE9;
-  --color-marigold: #F2A93B;
+  --color-marigold: #85f5cc;
   --color-marigold-light: rgba(242, 169, 59, 0.15);
-  --color-coral: #E2554F;
+  --color-coral: #ff8b7e;
   --color-coral-light: rgba(226, 85, 79, 0.12);
-  --color-teal: #1D9C86;
+  --color-teal: #61d9b5;
   --color-teal-light: rgba(29, 156, 134, 0.12);
-  --color-slate: #5B6178;
+  --color-slate: #a5baba;
   --color-slate-light: rgba(91, 97, 120, 0.12);
 
   --font-display: "Syne Variable", "Syne", sans-serif;
@@ -44,8 +44,8 @@ html {
 
 body {
   margin: 0;
-  background-color: #EDF0F7;
-  color: #17144F;
+  background-color: #070f12;
+  color: #070f12;
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
@@ -60,7 +60,7 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 [role="tab"]:focus-visible {
-  outline: 2px solid #F2A93B;
+  outline: 2px solid #85f5cc;
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -71,7 +71,7 @@ textarea:focus-visible,
   top: 0;
   left: 0;
   height: 2px;
-  background: #F2A93B;
+  background: #85f5cc;
   transform-origin: left;
   z-index: 9999;
   pointer-events: none;
@@ -144,7 +144,7 @@ textarea:focus-visible,
 /* Selection */
 ::selection {
   background: rgba(242, 169, 59, 0.3);
-  color: #17144F;
+  color: #070f12;
 }
 
 /* Scrollbar */
@@ -152,9 +152,9 @@ textarea:focus-visible,
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #EDF0F7;
+  background: #070f12;
 }
 ::-webkit-scrollbar-thumb {
-  background: #5B6178;
+  background: #426060;
   border-radius: 3px;
 }

@@ -149,8 +149,8 @@ export function AuthModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: 'rgba(10, 8, 35, 0.75)', backdropFilter: 'blur(8px)' }}
+      className="fixed inset-0 z-50 overflow-y-auto flex items-center-safe justify-center p-4"
+      style={{ background: 'rgba(2, 9, 11, 0.75)', backdropFilter: 'blur(8px)' }}
       role="dialog"
       aria-modal="true"
       aria-labelledby="auth-modal-title"
@@ -158,9 +158,9 @@ export function AuthModal() {
       <div
         className="w-full max-w-md rounded-2xl p-6 md:p-8 relative shadow-2xl border"
         style={{
-          background: '#17144F',
+          background: '#102025',
           borderColor: 'rgba(237, 240, 247, 0.12)',
-          color: '#EDF0F7',
+          color: '#f5faf8',
           fontFamily: 'DM Mono, monospace',
         }}
       >
@@ -178,10 +178,10 @@ export function AuthModal() {
         <div className="text-center mb-6">
           <div
             className="text-2xl font-black mb-1"
-            style={{ fontFamily: 'Syne Variable, Syne, sans-serif', color: '#EDF0F7' }}
+            style={{ fontFamily: 'Arial, sans-serif', color: '#f5faf8' }}
             id="auth-modal-title"
           >
-            Tathya<span style={{ color: '#F2A93B' }}>.</span>
+            Tathya<span style={{ color: '#85f5cc' }}>.</span>
           </div>
           <p className="text-xs text-slate-400">
             {authModalMode === 'login'
@@ -205,9 +205,9 @@ export function AuthModal() {
               authModalMode === 'login' ? 'shadow-sm' : 'text-slate-400 hover:text-slate-200'
             }`}
             style={{
-              background: authModalMode === 'login' ? '#F2A93B' : 'transparent',
-              color: authModalMode === 'login' ? '#17144F' : 'inherit',
-              fontFamily: 'Syne Variable, Syne, sans-serif',
+              background: authModalMode === 'login' ? '#85f5cc' : 'transparent',
+              color: authModalMode === 'login' ? '#070f12' : 'inherit',
+              fontFamily: 'Arial, sans-serif',
             }}
           >
             Sign in
@@ -219,9 +219,9 @@ export function AuthModal() {
               authModalMode === 'register' ? 'shadow-sm' : 'text-slate-400 hover:text-slate-200'
             }`}
             style={{
-              background: authModalMode === 'register' ? '#F2A93B' : 'transparent',
-              color: authModalMode === 'register' ? '#17144F' : 'inherit',
-              fontFamily: 'Syne Variable, Syne, sans-serif',
+              background: authModalMode === 'register' ? '#85f5cc' : 'transparent',
+              color: authModalMode === 'register' ? '#070f12' : 'inherit',
+              fontFamily: 'Arial, sans-serif',
             }}
           >
             Create account
@@ -256,7 +256,7 @@ export function AuthModal() {
               style={{
                 borderColor: 'rgba(237, 240, 247, 0.18)',
                 background: 'rgba(237, 240, 247, 0.05)',
-                color: '#EDF0F7',
+                color: '#f5faf8',
               }}
             >
               <svg width="18" height="18" viewBox="0 0 24 24">
@@ -290,7 +290,7 @@ export function AuthModal() {
           />
           <span
             className="absolute px-3 text-[10px] uppercase tracking-wider text-slate-400"
-            style={{ background: '#17144F' }}
+            style={{ background: '#070f12' }}
           >
             Or with email
           </span>
@@ -320,7 +320,7 @@ export function AuthModal() {
                   className="w-full pl-9 pr-3 py-2 rounded-lg text-xs bg-slate-900/60 border focus:outline-none transition-colors"
                   style={{
                     borderColor: 'rgba(237, 240, 247, 0.15)',
-                    color: '#EDF0F7',
+                    color: '#f5faf8',
                   }}
                 />
               </div>
@@ -349,7 +349,7 @@ export function AuthModal() {
                 className="w-full pl-9 pr-3 py-2 rounded-lg text-xs bg-slate-900/60 border focus:outline-none transition-colors"
                 style={{
                   borderColor: 'rgba(237, 240, 247, 0.15)',
-                  color: '#EDF0F7',
+                  color: '#f5faf8',
                 }}
               />
             </div>
@@ -378,7 +378,7 @@ export function AuthModal() {
                 className="w-full pl-9 pr-3 py-2 rounded-lg text-xs bg-slate-900/60 border focus:outline-none transition-colors"
                 style={{
                   borderColor: 'rgba(237, 240, 247, 0.15)',
-                  color: '#EDF0F7',
+                  color: '#f5faf8',
                 }}
               />
             </div>
@@ -389,9 +389,9 @@ export function AuthModal() {
             disabled={submitting}
             className="w-full mt-2 py-2.5 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition-transform active:scale-[0.98] disabled:opacity-50"
             style={{
-              background: '#F2A93B',
-              color: '#17144F',
-              fontFamily: 'Syne Variable, Syne, sans-serif',
+              background: '#85f5cc',
+              color: '#070f12',
+              fontFamily: 'Arial, sans-serif',
             }}
           >
             {submitting ? (

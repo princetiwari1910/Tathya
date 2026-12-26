@@ -1,0 +1,254 @@
+.studio,
+.studio-end {
+  color: #edf7f4;
+  font:
+    16px/1.5 Arial,
+    sans-serif;
+  background: #070f12;
+}
+.studio {
+  min-height: calc(100svh - 170px);
+  padding: clamp(38px, 5vw, 80px) 6%;
+  background:
+    radial-gradient(ellipse 60% 520px at 84% 0, #103d39a8, transparent), #070f12;
+  overflow-wrap: anywhere;
+  color-scheme: dark;
+}
+.studio-heading,
+.studio-end,
+.studio .join,
+.sample-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.studio-heading {
+  margin-bottom: 42px;
+}
+.studio-heading h1 {
+  font:
+    500 clamp(46px, 5.5vw, 78px)/1.12 Arial,
+    sans-serif;
+  letter-spacing: -0.065em;
+  margin: 14px 0;
+}
+.studio-heading em {
+  font-family: Georgia, serif;
+  color: #85f5cc;
+}
+.studio-heading p,
+.studio .join,
+.studio-end {
+  color: #abc0bf;
+}
+.eyebrow,
+.sample-title span {
+  font:
+    12px "DM Mono",
+    monospace;
+  color: #85f5cc;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+}
+.eyebrow:before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #85f5cc;
+  box-shadow: 0 0 14px #85f5cc;
+  margin-right: 10px;
+}
+.studio [role="tablist"] {
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+  border: 0;
+  padding: 0;
+}
+.studio [role="tab"] {
+  border-radius: 30px;
+  font-size: 14px;
+  padding: 0 20px;
+}
+.studio [role="tab"][aria-selected="false"] {
+  box-shadow: inset 0 0 0 1px #ffffff29;
+}
+.studio .screen-box {
+  background: linear-gradient(125deg, #12282b, #0b191d);
+  border: 1px solid #acd5cb38;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 22px;
+  box-shadow: 0 25px 70px #0002;
+}
+.screen-box label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  letter-spacing: -0.03em;
+  margin-bottom: 18px;
+}
+.screen-box label svg,
+.studio .join button,
+.studio-end a {
+  color: #85f5cc;
+}
+.studio input,
+.studio textarea,
+.studio select {
+  min-width: 0;
+  max-width: 100%;
+}
+.studio #wallet {
+  background: #071316 !important;
+  height: 54px;
+}
+.studio #wallet::placeholder {
+  color: #91a9a8;
+}
+.studio [aria-label="Blockchain network"] {
+  text-transform: capitalize;
+  justify-content: center;
+}
+.studio button {
+  transition:
+    filter 0.18s,
+    transform 0.18s;
+}
+.studio button:enabled:hover {
+  filter: brightness(1.18);
+  transform: translateY(-1px);
+}
+.studio button:disabled {
+  opacity: 0.76;
+}
+.studio button:enabled {
+  cursor: pointer;
+}
+.sample-title {
+  margin: 30px 0 14px;
+  font-size: 15px;
+  color: #c0cecc;
+}
+.sample-title span {
+  font-size: 10px;
+  color: #a4bbb8;
+}
+.samples {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.samples button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  text-align: left;
+  border-radius: 12px;
+  background: #ffffff04;
+  border: 1px solid #ffffff22;
+}
+.samples button:hover,
+.samples button[aria-pressed="true"] {
+  background: #85f5cc0d;
+  border-color: #85f5cc99;
+}
+.samples code {
+  display: block;
+  color: #9fb4b2;
+  font:
+    12px "DM Mono",
+    monospace;
+  margin-top: 4px;
+}
+.samples svg:last-child {
+  margin-left: auto;
+  color: #85f5cc;
+}
+.studio .join {
+  font-size: 14px;
+  margin: 20px 0;
+}
+.studio-end {
+  padding: 26px 6%;
+  border-top: 1px solid #ffffff20;
+  font-size: 14px;
+}
+.studio .divide-y > * {
+  border-color: #ffffff20;
+}
+.studio
+  :is(.text-slate-900, .text-slate-700, .text-slate-600, .text-slate-500) {
+  color: #c2d6d3;
+}
+.studio .bg-slate-100\/70,
+.studio .hover\:bg-slate-50\/50:hover {
+  background: #ffffff0d;
+}
+.studio pre {
+  overflow: auto;
+}
+@media (max-width: 840px) {
+  .studio-heading {
+    gap: 24px;
+    margin-bottom: 26px;
+  }
+  .samples button {
+    padding: 14px;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .samples svg:last-child {
+    display: none;
+  }
+  .studio .screen-box button[type="submit"] {
+    padding: 14px;
+  }
+}
+@media (max-width: 680px) {
+  .studio {
+    padding: 32px 4.5%;
+  }
+  .studio-heading h1 {
+    font-size: clamp(36px, 10.6vw, 60px);
+  }
+  .studio-heading p {
+    font-size: 15px;
+  }
+  .samples {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .samples button {
+    gap: 12px;
+  }
+  .samples span {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .samples code {
+    margin: 0;
+    font-size: 11px;
+  }
+  .studio [role="tab"] {
+    padding: 0 13px;
+  }
+  .studio .join {
+    gap: 8px;
+  }
+  .studio .screen-box > div:first-of-type {
+    flex-direction: column;
+  }
+  .studio #wallet {
+    flex: auto;
+    width: 100%;
+  }
+}

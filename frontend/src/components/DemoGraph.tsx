@@ -24,14 +24,14 @@ interface SimLink extends SimulationLinkDatum<SimNode> {
 
 export function nodeRiskColor(risk: number | string): string {
   if (typeof risk === 'number') {
-    if (risk >= 70) return '#E2554F';
-    if (risk >= 30) return '#F2A93B';
-    return '#1D9C86';
+    if (risk >= 70) return '#ff8b7e';
+    if (risk >= 30) return '#85f5cc';
+    return '#61d9b5';
   }
   const norm = risk.toLowerCase();
-  if (norm === 'high' || norm === 'severe' || norm === 'critical') return '#E2554F';
-  if (norm === 'medium') return '#F2A93B';
-  return '#1D9C86';
+  if (norm === 'high' || norm === 'severe' || norm === 'critical') return '#ff8b7e';
+  if (norm === 'medium') return '#85f5cc';
+  return '#61d9b5';
 }
 
 export function DemoGraph({ nodes, edges }: { nodes: GraphNode[]; edges: GraphEdge[] }) {
@@ -86,7 +86,7 @@ export function DemoGraph({ nodes, edges }: { nodes: GraphNode[]; edges: GraphEd
             markerHeight="6"
             orient="auto-start-reverse"
           >
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="rgba(23,20,79,0.35)" />
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="rgba(184,227,220,0.35)" />
           </marker>
         </defs>
 
@@ -100,7 +100,7 @@ export function DemoGraph({ nodes, edges }: { nodes: GraphNode[]; edges: GraphEd
                 y1={src.y}
                 x2={tgt.x}
                 y2={tgt.y}
-                stroke="rgba(23,20,79,0.22)"
+                stroke="rgba(184,227,220,0.22)"
                 strokeWidth={Math.min(4, Math.log(Math.max(link.value, 0) + 1) + 1)}
                 markerEnd="url(#flow-arrow)"
               />
@@ -108,7 +108,7 @@ export function DemoGraph({ nodes, edges }: { nodes: GraphNode[]; edges: GraphEd
                 x={(src.x + tgt.x) / 2}
                 y={(src.y + tgt.y) / 2 - 5}
                 fontSize="9"
-                fill="#5B6178"
+                fill="#a5baba"
                 textAnchor="middle"
                 fontFamily="DM Mono, monospace"
               >
@@ -128,7 +128,7 @@ export function DemoGraph({ nodes, edges }: { nodes: GraphNode[]; edges: GraphEd
                 x={node.x}
                 y={node.y + 30}
                 fontSize="9"
-                fill="#17144F"
+                fill="#edf7f4"
                 textAnchor="middle"
                 fontFamily="DM Mono, monospace"
               >

@@ -31,7 +31,8 @@ import type {
   SavedInvestigation,
 } from '@/types/api';
 import { BRAND } from '@/constants/brand';
-import { Footer } from '@/components/Footer';
+import { ArrowRight, ScanLine, Network, Shield } from 'lucide-react';
+import './workspace.css';
 import { DemoGraph } from '@/components/DemoGraph';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useAuth } from '@/context/AuthContext';
@@ -55,9 +56,9 @@ const SAMPLE_CSV = `address\n${CLEAN_TEST_ADDRESS}\n${HIGH_RISK_TEST_ADDRESS}\n$
 
 // ── Helpers ────────────────────────────────────────────────────────────────────
 function scoreColor(score: number): string {
-  if (score >= 70) return '#E2554F';
-  if (score >= 30) return '#F2A93B';
-  return '#1D9C86';
+  if (score >= 70) return '#ff8b7e';
+  if (score >= 30) return '#85f5cc';
+  return '#61d9b5';
 }
 
 function scoreBackground(score: number): string {
@@ -68,16 +69,16 @@ function scoreBackground(score: number): string {
 
 function bandBarColor(band: string): string {
   const key = band.toLowerCase();
-  if (key === 'severe' || key === 'high') return '#E2554F';
-  if (key === 'medium') return '#F2A93B';
-  return '#1D9C86';
+  if (key === 'severe' || key === 'high') return '#ff8b7e';
+  if (key === 'medium') return '#85f5cc';
+  return '#61d9b5';
 }
 
 function bandTextColor(band: string): string {
   const key = band.toLowerCase();
-  if (key === 'severe' || key === 'high') return '#B8332E';
-  if (key === 'medium') return '#8C5808';
-  return '#147564';
+  if (key === 'severe' || key === 'high') return '#ffa096';
+  if (key === 'medium') return '#ffc581';
+  return '#85f5cc';
 }
 
 function bandLabel(band: string): string {
@@ -151,7 +152,7 @@ function DemoGauge({ score, band }: { score: number; band: string }) {
   return (
     <div className="flex flex-col items-center gap-1" role="img" aria-label={`Risk score ${score} out of 100, ${band}`}>
       <svg width="180" height="100" viewBox="0 0 180 100" aria-hidden="true">
-        <path d="M 20 90 A 70 70 0 0 1 160 90" fill="none" stroke="rgba(23,20,79,0.12)" strokeWidth="10" strokeLinecap="round" />
+        <path d="M 20 90 A 70 70 0 0 1 160 90" fill="none" stroke="rgba(184,227,220,0.12)" strokeWidth="10" strokeLinecap="round" />
         <path
           d="M 20 90 A 70 70 0 0 1 160 90"
           fill="none"
@@ -163,14 +164,14 @@ function DemoGauge({ score, band }: { score: number; band: string }) {
           style={{ transition: reduced ? 'none' : 'stroke 0.3s ease' }}
         />
         <line x1={90} y1={90} x2={needleX} y2={needleY} stroke={color} strokeWidth="2.5" strokeLinecap="round" />
-        <text x="20" y="85" fontSize="8" fill="#147564" fontFamily="DM Mono, monospace">0</text>
-        <text x="88" y="22" fontSize="8" fill="#8C5808" fontFamily="DM Mono, monospace" textAnchor="middle">50</text>
-        <text x="158" y="85" fontSize="8" fill="#B8332E" fontFamily="DM Mono, monospace" textAnchor="end">100</text>
+        <text x="20" y="85" fontSize="8" fill="#85f5cc" fontFamily="DM Mono, monospace">0</text>
+        <text x="88" y="22" fontSize="8" fill="#ffc581" fontFamily="DM Mono, monospace" textAnchor="middle">50</text>
+        <text x="158" y="85" fontSize="8" fill="#ffa096" fontFamily="DM Mono, monospace" textAnchor="end">100</text>
       </svg>
-      <div className="tabular-nums text-5xl font-black" style={{ color, fontFamily: 'Syne Variable, Syne, sans-serif' }}>
+      <div className="tabular-nums text-5xl font-black" style={{ color, fontFamily: 'Arial, sans-serif' }}>
         {displayed}
       </div>
-      <div className="text-xs tracking-widest uppercase" style={{ color: '#5B6178', fontFamily: 'DM Mono, monospace' }}>
+      <div className="text-xs tracking-widest uppercase" style={{ color: '#a5baba', fontFamily: 'DM Mono, monospace' }}>
         risk score · {bandLabel(band)}
       </div>
     </div>
@@ -187,20 +188,20 @@ function ReasonList({ reasons, score }: { reasons: RiskResult['reasons']; score:
       <ul className="space-y-3" aria-label="Risk reasons">
         {reasons.map(r => {
           const pts = Math.trunc(r.weight);
-          const color = pts >= 30 ? '#B8332E' : pts > 0 ? '#8C5808' : '#147564';
-          const barColor = pts >= 30 ? '#E2554F' : pts > 0 ? '#F2A93B' : '#1D9C86';
+          const color = pts >= 30 ? '#ffa096' : pts > 0 ? '#ffc581' : '#85f5cc';
+          const barColor = pts >= 30 ? '#ff8b7e' : pts > 0 ? '#85f5cc' : '#61d9b5';
           return (
             <li
               key={r.code}
               className="rounded-lg p-4"
-              style={{ background: 'rgba(23,20,79,0.04)', border: '1px solid rgba(23,20,79,0.08)' }}
+              style={{ background: 'rgba(184,227,220,0.04)', border: '1px solid rgba(184,227,220,0.08)' }}
             >
               <div className="flex items-start justify-between gap-4 mb-1">
                 <div>
-                  <span className="text-xs font-mono" style={{ color: '#5B6178', fontFamily: 'DM Mono, monospace' }}>
+                  <span className="text-xs font-mono" style={{ color: '#a5baba', fontFamily: 'DM Mono, monospace' }}>
                     {r.code}
                   </span>
-                  <div className="font-semibold text-sm mt-0.5" style={{ color: '#17144F', fontFamily: 'Syne Variable, Syne, sans-serif' }}>
+                  <div className="font-semibold text-sm mt-0.5" style={{ color: '#edf7f4', fontFamily: 'Arial, sans-serif' }}>
                     {r.title}
                   </div>
                 </div>
@@ -208,8 +209,8 @@ function ReasonList({ reasons, score }: { reasons: RiskResult['reasons']; score:
                   {pts > 0 ? `+${pts}` : pts}
                 </div>
               </div>
-              <p className="text-xs leading-relaxed" style={{ color: '#5B6178' }}>{r.detail}</p>
-              <div className="mt-2 h-1 rounded-full" style={{ background: 'rgba(23,20,79,0.08)' }}>
+              <p className="text-xs leading-relaxed" style={{ color: '#a5baba' }}>{r.detail}</p>
+              <div className="mt-2 h-1 rounded-full" style={{ background: 'rgba(184,227,220,0.08)' }}>
                 <div className="h-1 rounded-full" style={{ width: `${Math.min(100, Math.abs(pts))}%`, background: barColor }} />
               </div>
             </li>
@@ -220,8 +221,8 @@ function ReasonList({ reasons, score }: { reasons: RiskResult['reasons']; score:
       <div
         className="mt-4 pt-3 flex items-center justify-between text-xs font-mono"
         style={{
-          borderTop: '1px solid rgba(23,20,79,0.1)',
-          color: '#17144F',
+          borderTop: '1px solid rgba(184,227,220,0.1)',
+          color: '#edf7f4',
           fontFamily: 'DM Mono, monospace',
         }}
       >
@@ -716,7 +717,7 @@ export function Demo() {
       }
 
       const pdfRes = await apiFetch(`${BASE}/v1/reports/${cleanId}.pdf`, {
-        headers: { ...(API_KEY ? { 'X-API-Key': API_KEY } : {}) },
+        headers: API_KEY ? { "X-API-Key": API_KEY } : {},
       });
 
       if (!pdfRes.ok) {
@@ -921,6 +922,19 @@ export function Demo() {
 
     lastRetryRef.current = () => runBatchCsv(csvText, file);
 
+    if (!file && csvText === SAMPLE_CSV) {
+      setBatchNotice('Demo data · Three sample addresses screened locally.');
+      setBatchResults([cleanWallet, highRiskWallet, defaultWallet].map(wallet => ({
+        address: wallet.address,
+        score: wallet.score,
+        band: wallet.band,
+        sanctions_hit: wallet.sanctions_hit,
+        top_reason_code: wallet.reasons[0]?.code ?? 'NONE',
+      })));
+      setBatchLoading(false);
+      return;
+    }
+
     try {
       const formData = new FormData();
       const csvFile = file ?? new File([csvText], 'wallets.csv', { type: 'text/csv' });
@@ -956,32 +970,10 @@ export function Demo() {
       fetchUsage();
       return;
     } catch {
-      setWakingUpBanner(true);
-      setBatchNotice('Demo data · Backend waking up or unreachable — showing local fixture batch results.');
+      setBatchResults([]);
+      setBatchError('Could not reach the screening service. Please retry your upload.');
+      setBatchLoading(false);
     }
-
-    const fallbackRows: BatchFlatRow[] = addresses.map(addr => {
-      if (!ETH_ADDRESS_RE.test(addr)) {
-        return {
-          address: addr,
-          error: {
-            error: 'invalid_address',
-            message: 'Invalid wallet address format. Expected 0x followed by 40 hex characters.',
-          },
-        };
-      }
-      const res = fixtureForAddress(addr);
-      return {
-        address: res.address,
-        score: res.score,
-        band: res.band,
-        sanctions_hit: res.sanctions_hit,
-        top_reason_code: res.reasons[0]?.code ?? 'NONE',
-      };
-    });
-
-    setBatchResults(fallbackRows);
-    setBatchLoading(false);
   }
 
   function handleCsvUpload(e: React.ChangeEvent<HTMLInputElement>) {
@@ -1209,25 +1201,14 @@ export function Demo() {
 
   return (
     <>
-      <main className="min-h-screen pt-24 pb-16 px-4 sm:px-6" style={{ background: '#EDF0F7' }}>
+      <main className="studio">
         <div className="max-w-6xl mx-auto">
-          {/* Header */}
-          <div className="mb-8 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <div className="studio-heading">
             <div>
-              <span className="text-sm" style={{ color: '#5B6178', fontFamily: 'DM Mono, monospace' }}>
-                — {BRAND.name} demo
-              </span>
-              <h1
-                className="text-3xl sm:text-4xl font-black mt-2 mb-2"
-                style={{ color: '#17144F', fontFamily: 'Syne Variable, Syne, sans-serif' }}
-              >
-                Screen a wallet.
-              </h1>
-              <p className="text-sm sm:text-base" style={{ color: '#5B6178' }}>
-                Verify scores, reason weights, fund-flow graphs, PDF reports, and batch CSV screening.
-              </p>
+              <span className="eyebrow">Ethereum / Risk intelligence</span>
+              <h1>{activeTab === 'single' ? <>Wallet <em>screening</em></> : activeTab === 'batch' ? <>Batch <em>screening</em></> : <>Saved <em>investigations</em></>}</h1>
+              <p>{activeTab === 'single' ? 'Trace fund flows, review risk signals and export evidence.' : activeTab === 'batch' ? 'Review multiple addresses in one CSV file.' : 'Revisit the wallets and notes you saved.'}</p>
             </div>
-
             {/* Verify audit log & Reset controls */}
             <div className="flex flex-col items-start md:items-end gap-2">
               <div className="flex flex-wrap gap-2">
@@ -1237,9 +1218,9 @@ export function Demo() {
                   disabled={auditLoading}
                   className="px-3.5 py-2 min-h-[44px] rounded-lg text-xs font-mono border inline-flex items-center gap-2 transition-colors duration-150"
                   style={{
-                    borderColor: 'rgba(23,20,79,0.25)',
-                    background: '#fff',
-                    color: '#17144F',
+                    borderColor: 'rgba(184,227,220,0.25)',
+                    background: '#102025',
+                    color: '#edf7f4',
                     cursor: auditLoading ? 'not-allowed' : 'pointer',
                     fontFamily: 'DM Mono, monospace',
                   }}
@@ -1257,9 +1238,9 @@ export function Demo() {
                   onClick={handleResetDemo}
                   className="px-3.5 py-2 min-h-[44px] rounded-lg text-xs font-mono border inline-flex items-center gap-2 transition-colors duration-150"
                   style={{
-                    borderColor: 'rgba(23,20,79,0.25)',
-                    background: '#fff',
-                    color: '#17144F',
+                    borderColor: 'rgba(184,227,220,0.25)',
+                    background: '#102025',
+                    color: '#edf7f4',
                     cursor: 'pointer',
                     fontFamily: 'DM Mono, monospace',
                   }}
@@ -1275,7 +1256,7 @@ export function Demo() {
                   className="text-xs px-2.5 py-1 rounded font-mono"
                   style={{
                     background: auditResult.valid ? 'rgba(29,156,134,0.12)' : 'rgba(226,85,79,0.12)',
-                    color: auditResult.valid ? '#147564' : '#B8332E',
+                    color: auditResult.valid ? '#85f5cc' : '#ffa096',
                     fontFamily: 'DM Mono, monospace',
                   }}
                   role="status"
@@ -1287,7 +1268,7 @@ export function Demo() {
               {auditError && (
                 <div
                   className="text-xs font-mono"
-                  style={{ color: '#B8332E', fontFamily: 'DM Mono, monospace' }}
+                  style={{ color: '#ffa096', fontFamily: 'DM Mono, monospace' }}
                   role="alert"
                 >
                   {auditError}
@@ -1296,58 +1277,8 @@ export function Demo() {
             </div>
           </div>
 
-          {/* Public Demo Intro Banner */}
-          <div
-            className="mb-8 p-4 sm:p-5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm"
-            style={{
-              background: '#17144F',
-              borderColor: 'rgba(242,169,59,0.35)',
-              color: '#EDF0F7',
-            }}
-          >
-            <div className="flex items-start gap-3.5">
-              <div
-                className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
-                style={{ background: 'rgba(242,169,59,0.15)', color: '#F2A93B' }}
-              >
-                <ShieldCheck size={20} />
-              </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <h2 className="text-sm sm:text-base font-bold text-white" style={{ fontFamily: 'Syne Variable, Syne, sans-serif' }}>
-                    Public Risk Screening Demo
-                  </h2>
-                  <span
-                    className="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider rounded font-semibold"
-                    style={{ background: 'rgba(29,156,134,0.2)', color: '#1D9C86', border: '1px solid rgba(29,156,134,0.4)' }}
-                  >
-                    No Signup Required
-                  </span>
-                </div>
-                <p className="text-xs sm:text-sm mt-1" style={{ color: 'rgba(237,240,247,0.75)' }}>
-                  Screen wallets instantly using TATHYA's explainable risk signals. Select a sample address below or enter any Ethereum wallet to inspect the risk score, reason weights, fund-flow graph, and audit proof.
-                </p>
-              </div>
-            </div>
-            {!isAuthenticated && (
-              <button
-                type="button"
-                onClick={() => openAuthModal('register')}
-                className="px-4 py-2 min-h-[40px] rounded-lg text-xs font-semibold whitespace-nowrap border shrink-0 transition-all self-start sm:self-center"
-                style={{
-                  background: 'rgba(255,255,255,0.06)',
-                  borderColor: 'rgba(237,240,247,0.25)',
-                  color: '#EDF0F7',
-                  fontFamily: 'DM Mono, monospace',
-                }}
-              >
-                Create Account →
-              </button>
-            )}
-          </div>
-
           {/* Mode Tabs */}
-          <div role="tablist" aria-label="Demo screening modes" className="flex gap-2 mb-6 border-b pb-3" style={{ borderColor: 'rgba(23,20,79,0.12)' }}>
+          <div role="tablist" aria-label="Demo screening modes" className="flex gap-2 mb-6 border-b pb-3" style={{ borderColor: 'rgba(184,227,220,0.12)' }}>
             <button
               ref={singleTabRef}
               id="tab-single"
@@ -1360,14 +1291,14 @@ export function Demo() {
               onKeyDown={handleTabKeyDown}
               className="px-4 py-2 min-h-[44px] rounded-lg text-sm font-semibold transition-colors duration-150"
               style={{
-                background: activeTab === 'single' ? '#17144F' : 'transparent',
-                color: activeTab === 'single' ? '#EDF0F7' : '#5B6178',
+                background: activeTab === 'single' ? '#85f5cc' : 'transparent',
+                color: activeTab === 'single' ? '#071614' : '#a5baba',
                 border: 'none',
                 cursor: 'pointer',
-                fontFamily: 'Syne Variable, Syne, sans-serif',
+                fontFamily: 'Arial, sans-serif',
               }}
             >
-              Wallet check
+              Single wallet
             </button>
             <button
               ref={batchTabRef}
@@ -1381,11 +1312,11 @@ export function Demo() {
               onKeyDown={handleTabKeyDown}
               className="px-4 py-2 min-h-[44px] rounded-lg text-sm font-semibold transition-colors duration-150"
               style={{
-                background: activeTab === 'batch' ? '#17144F' : 'transparent',
-                color: activeTab === 'batch' ? '#EDF0F7' : '#5B6178',
+                background: activeTab === 'batch' ? '#85f5cc' : 'transparent',
+                color: activeTab === 'batch' ? '#071614' : '#a5baba',
                 border: 'none',
                 cursor: 'pointer',
-                fontFamily: 'Syne Variable, Syne, sans-serif',
+                fontFamily: 'Arial, sans-serif',
               }}
             >
               Batch CSV
@@ -1401,16 +1332,16 @@ export function Demo() {
                 onClick={() => setActiveTab('history')}
                 className="px-4 py-2 min-h-[44px] rounded-lg text-sm font-semibold transition-colors duration-150 inline-flex items-center gap-2 cursor-pointer"
                 style={{
-                  background: activeTab === 'history' ? '#17144F' : 'transparent',
-                  color: activeTab === 'history' ? '#EDF0F7' : '#5B6178',
+                  background: activeTab === 'history' ? '#85f5cc' : 'transparent',
+                  color: activeTab === 'history' ? '#071614' : '#a5baba',
                   border: 'none',
-                  fontFamily: 'Syne Variable, Syne, sans-serif',
+                  fontFamily: 'Arial, sans-serif',
                 }}
               >
                 <HistoryIcon size={14} />
                 <span>My investigations</span>
                 {savedInvestigations.length > 0 && (
-                  <span className="px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-[#F2A93B] text-[#17144F] font-bold">
+                  <span className="px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-[#85f5cc] text-[#071614] font-bold">
                     {savedInvestigations.length}
                   </span>
                 )}
@@ -1421,59 +1352,15 @@ export function Demo() {
           {/* ── WALLET CHECK TAB ───────────────────────────────────────────── */}
           {activeTab === 'single' && (
             <div id="panel-single" role="tabpanel" aria-labelledby="tab-single">
-              <div className="flex flex-wrap gap-3 mb-4">
-                <button
-                  type="button"
-                  onClick={() => loadTestAddress(CLEAN_TEST_ADDRESS)}
-                  className="text-xs px-3 py-2 min-h-[44px] rounded border transition-colors duration-150"
-                  style={{
-                    borderColor: '#1D9C86',
-                    color: '#147564',
-                    background: '#fff',
-                    cursor: 'pointer',
-                    fontFamily: 'DM Mono, monospace',
-                  }}
-                >
-                  Load clean address (0x1111…1111)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => loadTestAddress(HIGH_RISK_TEST_ADDRESS)}
-                  className="text-xs px-3 py-2 min-h-[44px] rounded border transition-colors duration-150"
-                  style={{
-                    borderColor: '#E2554F',
-                    color: '#B8332E',
-                    background: '#fff',
-                    cursor: 'pointer',
-                    fontFamily: 'DM Mono, monospace',
-                  }}
-                >
-                  Load high-risk address (0x2222…2222 · FAKE)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => loadTestAddress(COUNTERPARTY_TEST_ADDRESS)}
-                  className="text-xs px-3 py-2 min-h-[44px] rounded border transition-colors duration-150"
-                  style={{
-                    borderColor: '#F2A93B',
-                    color: '#8C5808',
-                    background: '#fff',
-                    cursor: 'pointer',
-                    fontFamily: 'DM Mono, monospace',
-                  }}
-                >
-                  Load sample counterparty (0x3333…3333)
-                </button>
-              </div>
-
-              <form onSubmit={handleScreen} className="mb-8" noValidate>
+              <form onSubmit={handleScreen} className="screen-box mb-6" noValidate>
+                <label htmlFor="wallet"><ScanLine size={19}/> Wallet address</label>
                 <div className="flex flex-col sm:flex-row gap-3">
                   <div
                     className="rounded-lg px-4 py-3 min-h-[44px] text-sm border flex items-center"
                     style={{
-                      background: 'rgba(23,20,79,0.05)',
-                      borderColor: 'rgba(23,20,79,0.15)',
-                      color: '#17144F',
+                      background: 'rgba(184,227,220,0.05)',
+                      borderColor: 'rgba(184,227,220,0.15)',
+                      color: '#edf7f4',
                       fontFamily: 'DM Mono, monospace',
                       minWidth: '115px',
                     }}
@@ -1488,12 +1375,12 @@ export function Demo() {
                       setAddress(e.target.value);
                       if (validationError) setValidationError(null);
                     }}
-                    placeholder={HIGH_RISK_TEST_ADDRESS}
+                    id="wallet" placeholder="Paste a 0x address"
                     className="flex-1 min-h-[44px] rounded-lg px-4 py-3 text-sm border"
                     style={{
-                      background: '#fff',
-                      borderColor: validationError ? '#E2554F' : 'rgba(23,20,79,0.15)',
-                      color: '#17144F',
+                      background: '#102025',
+                      borderColor: validationError ? '#ff8b7e' : 'rgba(184,227,220,0.15)',
+                      color: '#edf7f4',
                       fontFamily: 'DM Mono, monospace',
                     }}
                     aria-label="Ethereum wallet address"
@@ -1506,11 +1393,11 @@ export function Demo() {
                     disabled={loading}
                     className="px-8 py-3 min-h-[44px] rounded-lg font-semibold text-sm flex items-center justify-center gap-2 transition-colors duration-150"
                     style={{
-                      background: !loading ? '#17144F' : 'rgba(23,20,79,0.5)',
-                      color: '#EDF0F7',
+                      background: !loading ? '#85f5cc' : 'rgba(184,227,220,0.5)',
+                      color: '#071614',
                       border: 'none',
                       cursor: !loading ? 'pointer' : 'not-allowed',
-                      fontFamily: 'Syne Variable, Syne, sans-serif',
+                      fontFamily: 'Arial, sans-serif',
                     }}
                   >
                     {loading ? (
@@ -1519,26 +1406,40 @@ export function Demo() {
                         Screening…
                       </>
                     ) : (
-                      'Screen wallet'
+                      <>Screen wallet <ArrowRight size={17}/></>
                     )}
                   </button>
                 </div>
 
                 {validationError && (
-                  <p className="mt-2 text-xs font-mono" style={{ color: '#B8332E', fontFamily: 'DM Mono, monospace' }} role="alert">
+                  <p className="mt-2 text-xs font-mono" style={{ color: '#ffa096', fontFamily: 'DM Mono, monospace' }} role="alert">
                     {validationError}
                   </p>
                 )}
+                <div className="sample-title">Try a sample <span>Fixture data</span></div>
+                <div className="samples">
+                  {([
+                    [CLEAN_TEST_ADDRESS,'Low risk',Shield,'#85f5cc'],
+                    [HIGH_RISK_TEST_ADDRESS,'High risk',ShieldAlert,'#ff998b'],
+                    [COUNTERPARTY_TEST_ADDRESS,'Counterparty',Network,'#eac68b'],
+                  ] as const).map(([addr,label,Icon,tint])=>(
+                    <button key={addr} type="button" aria-pressed={addr===address} onClick={()=>loadTestAddress(addr)}>
+                      <Icon color={tint} size={22}/><span>{label}<code>{addr.slice(0,6)}…{addr.slice(-4)}</code></span>
+                      {addr===address ? <Check size={16}/> : <ArrowRight size={16}/>}
+                    </button>
+                  ))}
+                </div>
               </form>
+              {!isAuthenticated && !result && <div className="join"><span>Screen without an account. Sign up to save investigations.</span><button onClick={()=>openAuthModal('register')}>Create account ↗</button></div>}
 
               {error && (
                 <div
                   className="mb-6 p-4 rounded-xl flex items-center justify-between gap-3 text-xs md:text-sm font-mono"
-                  style={{ background: 'rgba(226,85,79,0.08)', border: '1px solid rgba(226,85,79,0.35)', color: '#B8332E' }}
+                  style={{ background: 'rgba(226,85,79,0.08)', border: '1px solid rgba(226,85,79,0.35)', color: '#ffa096' }}
                   role="alert"
                 >
                   <div className="flex items-center gap-3">
-                    <AlertTriangle size={18} aria-hidden="true" className="shrink-0 text-[#E2554F]" />
+                    <AlertTriangle size={18} aria-hidden="true" className="shrink-0 text-[#ff8b7e]" />
                     <span className="font-medium break-all">{error}</span>
                   </div>
                   <button
@@ -1546,9 +1447,9 @@ export function Demo() {
                     onClick={handleRetry}
                     className="px-3 py-1.5 rounded-lg border font-semibold text-xs transition-colors shrink-0"
                     style={{
-                      background: '#fff',
+                      background: '#102025',
                       borderColor: 'rgba(226,85,79,0.4)',
-                      color: '#B8332E',
+                      color: '#ffa096',
                       cursor: 'pointer',
                       fontFamily: 'DM Mono, monospace',
                     }}
@@ -1562,15 +1463,15 @@ export function Demo() {
                 <div
                   className="mb-6 p-3.5 rounded-lg text-xs font-mono flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
                   style={{
-                    background: 'rgba(242,169,59,0.16)',
-                    border: '1px solid rgba(242,169,59,0.45)',
-                    color: '#8C5808',
+                    background: 'rgba(133,245,204,0.16)',
+                    border: '1px solid rgba(133,245,204,0.45)',
+                    color: '#ffc581',
                     fontFamily: 'DM Mono, monospace',
                   }}
                   role="status"
                 >
                   <div className="flex items-center gap-2">
-                    <AlertTriangle size={15} aria-hidden="true" className="shrink-0 text-[#F2A93B]" />
+                    <AlertTriangle size={15} aria-hidden="true" className="shrink-0 text-[#85f5cc]" />
                     <span>The API is waking up (free hosting can take about a minute).</span>
                   </div>
                   <button
@@ -1578,8 +1479,8 @@ export function Demo() {
                     onClick={handleRetry}
                     className="px-3 py-1.5 rounded min-h-[36px] font-semibold text-xs transition-colors shrink-0"
                     style={{
-                      background: '#F2A93B',
-                      color: '#17144F',
+                      background: '#85f5cc',
+                      color: '#071614',
                       cursor: 'pointer',
                       fontFamily: 'DM Mono, monospace',
                     }}
@@ -1598,11 +1499,11 @@ export function Demo() {
                       style={{
                         background: 'rgba(29, 156, 134, 0.08)',
                         borderColor: 'rgba(29, 156, 134, 0.3)',
-                        color: '#147564',
+                        color: '#85f5cc',
                       }}
                     >
                       <div className="flex items-center gap-2">
-                        <CheckCircle size={16} className="text-[#1D9C86] shrink-0" />
+                        <CheckCircle size={16} className="text-[#61d9b5] shrink-0" />
                         <span>
                           <strong>Prior screening restored:</strong> Your active investigation for <code className="font-mono">{result.address}</code> was preserved during sign-in without resetting your session.
                         </span>
@@ -1613,7 +1514,7 @@ export function Demo() {
                           onClick={() => handleSaveInvestigation()}
                           disabled={savingInvestigation}
                           className="px-3 py-1 rounded text-xs font-semibold cursor-pointer"
-                          style={{ background: '#1D9C86', color: '#fff' }}
+                          style={{ background: '#85f5cc', color: '#071614' }}
                         >
                           {savingInvestigation ? 'Saving…' : 'Save to account'}
                         </button>
@@ -1643,11 +1544,11 @@ export function Demo() {
                           const el = document.getElementById(chip.id);
                           el?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
                         }}
-                        className="px-3.5 py-2 min-h-[44px] rounded-lg text-xs font-mono border transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#F2A93B]"
+                        className="px-3.5 py-2 min-h-[44px] rounded-lg text-xs font-mono border transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#85f5cc]"
                         style={{
-                          background: '#fff',
-                          borderColor: 'rgba(23,20,79,0.18)',
-                          color: '#17144F',
+                          background: '#102025',
+                          borderColor: 'rgba(184,227,220,0.18)',
+                          color: '#edf7f4',
                           cursor: 'pointer',
                           fontFamily: 'DM Mono, monospace',
                         }}
@@ -1664,23 +1565,23 @@ export function Demo() {
                       <div
                         className="rounded-xl p-4 text-xs font-mono border flex flex-wrap items-center gap-x-6 gap-y-3"
                         style={{
-                          background: 'rgba(23,20,79,0.03)',
-                          borderColor: 'rgba(23,20,79,0.12)',
-                          color: '#17144F',
+                          background: 'rgba(184,227,220,0.03)',
+                          borderColor: 'rgba(184,227,220,0.12)',
+                          color: '#edf7f4',
                           fontFamily: 'DM Mono, monospace',
                         }}
                         aria-label="Proof summary"
                       >
                         <div className="flex items-center gap-1.5">
-                          <span className="text-[11px] uppercase tracking-wider font-semibold" style={{ color: '#5B6178' }}>
+                          <span className="text-[11px] uppercase tracking-wider font-semibold" style={{ color: '#a5baba' }}>
                             Score:
                           </span>
                           <span className="font-bold">{result.score}</span>
-                          <span style={{ color: '#5B6178' }}>(sum: {weightSum})</span>
+                          <span style={{ color: '#a5baba' }}>(sum: {weightSum})</span>
                         </div>
 
                         <div className="flex items-center gap-1.5">
-                          <span className="text-[11px] uppercase tracking-wider font-semibold" style={{ color: '#5B6178' }}>
+                          <span className="text-[11px] uppercase tracking-wider font-semibold" style={{ color: '#a5baba' }}>
                             Band:
                           </span>
                           <span className="font-semibold" style={{ color: bandTextColor(result.band) }}>
@@ -1689,7 +1590,7 @@ export function Demo() {
                         </div>
 
                         <div className="flex items-center gap-1.5">
-                          <span className="text-[11px] uppercase tracking-wider font-semibold" style={{ color: '#5B6178' }}>
+                          <span className="text-[11px] uppercase tracking-wider font-semibold" style={{ color: '#a5baba' }}>
                             Report hash:
                           </span>
                           <span>{reportHash ? `${reportHash.slice(0, 12)}…` : '—'}</span>
@@ -1699,9 +1600,9 @@ export function Demo() {
                               onClick={handleCopyReportHash}
                               className="px-2 py-1 min-h-[32px] rounded border inline-flex items-center gap-1 text-[11px] font-mono transition-colors"
                               style={{
-                                borderColor: 'rgba(23,20,79,0.2)',
-                                background: '#fff',
-                                color: '#17144F',
+                                borderColor: 'rgba(184,227,220,0.2)',
+                                background: '#102025',
+                                color: '#edf7f4',
                                 cursor: 'pointer',
                                 fontFamily: 'DM Mono, monospace',
                               }}
@@ -1714,7 +1615,7 @@ export function Demo() {
                         </div>
 
                         <div className="flex items-center gap-1.5">
-                          <span className="text-[11px] uppercase tracking-wider font-semibold" style={{ color: '#5B6178' }}>
+                          <span className="text-[11px] uppercase tracking-wider font-semibold" style={{ color: '#a5baba' }}>
                             Approval:
                           </span>
                           <span className="font-semibold">
@@ -1723,7 +1624,7 @@ export function Demo() {
                         </div>
 
                         <div className="flex items-center gap-1.5">
-                          <span className="text-[11px] uppercase tracking-wider font-semibold" style={{ color: '#5B6178' }}>
+                          <span className="text-[11px] uppercase tracking-wider font-semibold" style={{ color: '#a5baba' }}>
                             Audit entries:
                           </span>
                           <span>{auditResult ? `${auditResult.entries} entries` : '—'}</span>
@@ -1736,11 +1637,11 @@ export function Demo() {
                             disabled={savingInvestigation}
                             className="px-3 py-1.5 min-h-[32px] rounded border inline-flex items-center gap-1.5 text-xs font-semibold transition-colors"
                             style={{
-                              borderColor: '#F2A93B',
-                              background: '#F2A93B',
-                              color: '#17144F',
+                              borderColor: '#85f5cc',
+                              background: '#85f5cc',
+                              color: '#071614',
                               cursor: savingInvestigation ? 'not-allowed' : 'pointer',
-                              fontFamily: 'Syne Variable, Syne, sans-serif',
+                              fontFamily: 'Arial, sans-serif',
                             }}
                             aria-label="Save investigation to your account"
                           >
@@ -1761,15 +1662,15 @@ export function Demo() {
                       style={
                         result.data_mode === 'fixture'
                           ? {
-                              background: 'rgba(242,169,59,0.18)',
-                              border: '1px solid rgba(242,169,59,0.5)',
-                              color: '#8C5808',
+                              background: 'rgba(133,245,204,0.18)',
+                              border: '1px solid rgba(133,245,204,0.5)',
+                              color: '#ffc581',
                               fontFamily: 'DM Mono, monospace',
                             }
                           : {
                               background: 'rgba(29,156,134,0.12)',
                               border: '1px solid rgba(29,156,134,0.35)',
-                              color: '#147564',
+                              color: '#85f5cc',
                               fontFamily: 'DM Mono, monospace',
                             }
                       }
@@ -1784,7 +1685,7 @@ export function Demo() {
                         style={{
                           background: 'rgba(226,85,79,0.12)',
                           border: '1px solid rgba(226,85,79,0.4)',
-                          color: '#B8332E',
+                          color: '#ffa096',
                           fontFamily: 'DM Mono, monospace',
                         }}
                         role="alert"
@@ -1798,7 +1699,7 @@ export function Demo() {
                         style={{
                           background: 'rgba(29,156,134,0.1)',
                           border: '1px solid rgba(29,156,134,0.3)',
-                          color: '#147564',
+                          color: '#85f5cc',
                           fontFamily: 'DM Mono, monospace',
                         }}
                       >
@@ -1813,17 +1714,17 @@ export function Demo() {
                     {/* Gauge + Report */}
                     <div
                       className="min-w-0 rounded-xl p-6 flex flex-col items-center justify-between"
-                      style={{ background: '#fff', border: '1px solid rgba(23,20,79,0.08)' }}
+                      style={{ background: '#102025', border: '1px solid rgba(184,227,220,0.08)' }}
                     >
                       <DemoGauge score={result.score} band={result.band} />
                       <div className="mt-4 text-center">
-                        <div className="text-xs mb-1" style={{ color: '#5B6178', fontFamily: 'DM Mono, monospace' }}>
+                        <div className="text-xs mb-1" style={{ color: '#a5baba', fontFamily: 'DM Mono, monospace' }}>
                           {result.chain.toLowerCase()} · {result.band}
                         </div>
-                        <div className="text-xs break-all" style={{ color: '#5B6178', fontFamily: 'DM Mono, monospace' }}>
+                        <div className="text-xs break-all" style={{ color: '#a5baba', fontFamily: 'DM Mono, monospace' }}>
                           {result.address.slice(0, 10)}…{result.address.slice(-6)}
                         </div>
-                        <div className="text-xs mt-1" style={{ color: '#5B6178', fontFamily: 'DM Mono, monospace' }}>
+                        <div className="text-xs mt-1" style={{ color: '#a5baba', fontFamily: 'DM Mono, monospace' }}>
                           {new Date(result.generated_at).toLocaleString()}
                         </div>
                       </div>
@@ -1835,11 +1736,11 @@ export function Demo() {
                           disabled={downloadingReport}
                           className="w-full py-2.5 min-h-[44px] rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition-colors duration-150"
                           style={{
-                            background: downloadingReport ? 'rgba(23,20,79,0.5)' : '#17144F',
-                            color: '#EDF0F7',
+                            background: downloadingReport ? 'rgba(184,227,220,0.5)' : '#85f5cc',
+                            color: '#071614',
                             border: 'none',
                             cursor: downloadingReport ? 'not-allowed' : 'pointer',
-                            fontFamily: 'Syne Variable, Syne, sans-serif',
+                            fontFamily: 'Arial, sans-serif',
                           }}
                         >
                           {downloadingReport ? (
@@ -1856,7 +1757,7 @@ export function Demo() {
                         </button>
 
                         {reportError && (
-                          <p className="mt-2 text-xs text-center" style={{ color: '#B8332E', fontFamily: 'DM Mono, monospace' }} role="alert">
+                          <p className="mt-2 text-xs text-center" style={{ color: '#ffa096', fontFamily: 'DM Mono, monospace' }} role="alert">
                             {reportError}
                           </p>
                         )}
@@ -1866,11 +1767,11 @@ export function Demo() {
                     {/* Reasons */}
                     <div
                       className="min-w-0 rounded-xl p-6"
-                      style={{ background: '#fff', border: '1px solid rgba(23,20,79,0.08)' }}
+                      style={{ background: '#102025', border: '1px solid rgba(184,227,220,0.08)' }}
                     >
                       <h2
                         className="text-base font-bold mb-4"
-                        style={{ color: '#17144F', fontFamily: 'Syne Variable, Syne, sans-serif' }}
+                        style={{ color: '#edf7f4', fontFamily: 'Arial, sans-serif' }}
                       >
                         Proof — why this score
                       </h2>
@@ -1880,22 +1781,22 @@ export function Demo() {
                     {/* Fund-flow graph */}
                     <div
                       className="min-w-0 rounded-xl p-6"
-                      style={{ background: '#fff', border: '1px solid rgba(23,20,79,0.08)' }}
+                      style={{ background: '#102025', border: '1px solid rgba(184,227,220,0.08)' }}
                     >
                       <h2
                         className="text-base font-bold mb-4"
-                        style={{ color: '#17144F', fontFamily: 'Syne Variable, Syne, sans-serif' }}
+                        style={{ color: '#edf7f4', fontFamily: 'Arial, sans-serif' }}
                       >
                         Fund-flow graph
                       </h2>
                       <DemoGraph nodes={result.graph.nodes} edges={result.graph.edges} />
                       <div className="flex gap-4 mt-3 justify-center">
                         {[
-                          { label: 'Low', color: '#1D9C86' },
-                          { label: 'Medium', color: '#F2A93B' },
-                          { label: 'High/Severe', color: '#E2554F' },
+                          { label: 'Low', color: '#61d9b5' },
+                          { label: 'Medium', color: '#85f5cc' },
+                          { label: 'High/Severe', color: '#ff8b7e' },
                         ].map(l => (
-                          <div key={l.label} className="flex items-center gap-1.5 text-xs" style={{ color: '#5B6178', fontFamily: 'DM Mono, monospace' }}>
+                          <div key={l.label} className="flex items-center gap-1.5 text-xs" style={{ color: '#a5baba', fontFamily: 'DM Mono, monospace' }}>
                             <span className="w-2.5 h-2.5 rounded-full" style={{ background: l.color }} />
                             {l.label}
                           </div>
@@ -1909,12 +1810,12 @@ export function Demo() {
                   <div
                     id="panel-what-if"
                     className="min-w-0 rounded-xl p-6"
-                    style={{ background: '#fff', border: '1px solid rgba(23,20,79,0.08)' }}
+                    style={{ background: '#102025', border: '1px solid rgba(184,227,220,0.08)' }}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                       <h2
                         className="text-base font-bold"
-                        style={{ color: '#17144F', fontFamily: 'Syne Variable, Syne, sans-serif' }}
+                        style={{ color: '#edf7f4', fontFamily: 'Arial, sans-serif' }}
                       >
                         What would change this score?
                       </h2>
@@ -1922,8 +1823,8 @@ export function Demo() {
                         <span
                           className="text-xs px-2.5 py-0.5 rounded font-mono"
                           style={{
-                            background: 'rgba(242,169,59,0.16)',
-                            color: '#8C5808',
+                            background: 'rgba(133,245,204,0.16)',
+                            color: '#ffc581',
                             fontFamily: 'DM Mono, monospace',
                           }}
                         >
@@ -1933,27 +1834,27 @@ export function Demo() {
                     </div>
 
                     {isNetworkFallback ? (
-                      <p className="text-xs font-mono" style={{ color: '#5B6178', fontFamily: 'DM Mono, monospace' }}>
+                      <p className="text-xs font-mono" style={{ color: '#a5baba', fontFamily: 'DM Mono, monospace' }}>
                         Disabled in offline Demo data mode — start the backend API to run counterfactual analysis.
                       </p>
                     ) : explainLoading ? (
-                      <div className="flex items-center gap-2 text-xs font-mono" style={{ color: '#5B6178', fontFamily: 'DM Mono, monospace' }}>
+                      <div className="flex items-center gap-2 text-xs font-mono" style={{ color: '#a5baba', fontFamily: 'DM Mono, monospace' }}>
                         <Loader2 size={14} className={reduced ? '' : 'animate-spin'} aria-hidden="true" />
                         Loading counterfactuals…
                       </div>
                     ) : explainError ? (
-                      <p className="text-xs font-mono" style={{ color: '#B8332E', fontFamily: 'DM Mono, monospace' }} role="alert">
+                      <p className="text-xs font-mono" style={{ color: '#ffa096', fontFamily: 'DM Mono, monospace' }} role="alert">
                         {explainError}
                       </p>
                     ) : explainData ? (
                       <div className="space-y-4">
                         {explainData.band_gap?.next_band && (
-                          <div className="text-xs font-mono" style={{ color: '#17144F', fontFamily: 'DM Mono, monospace' }}>
+                          <div className="text-xs font-mono" style={{ color: '#edf7f4', fontFamily: 'DM Mono, monospace' }}>
                             {explainData.band_gap.points_needed} points to reach {explainData.band_gap.next_band}
                           </div>
                         )}
                         {explainData.counterfactuals.length === 0 ? (
-                          <p className="text-xs font-mono" style={{ color: '#5B6178', fontFamily: 'DM Mono, monospace' }}>
+                          <p className="text-xs font-mono" style={{ color: '#a5baba', fontFamily: 'DM Mono, monospace' }}>
                             No single-rule counterfactuals change this score.
                           </p>
                         ) : (
@@ -1961,14 +1862,14 @@ export function Demo() {
                             {explainData.counterfactuals.map(item => (
                               <li key={item.without_code} className="space-y-1">
                                 <div className="flex items-center justify-between text-xs font-mono" style={{ fontFamily: 'DM Mono, monospace' }}>
-                                  <span style={{ color: '#17144F' }}>
+                                  <span style={{ color: '#edf7f4' }}>
                                     Without {item.without_code}: {item.score_without} ({item.band_without})
                                   </span>
                                   <span style={{ color: bandTextColor(item.band_without) }} className="font-semibold">
                                     {item.score_without}
                                   </span>
                                 </div>
-                                <div className="h-1.5 rounded-full" style={{ background: 'rgba(23,20,79,0.08)' }}>
+                                <div className="h-1.5 rounded-full" style={{ background: 'rgba(184,227,220,0.08)' }}>
                                   <div
                                     className="h-1.5 rounded-full"
                                     style={{
@@ -1991,20 +1892,20 @@ export function Demo() {
                       {/* Verify report */}
                       <div
                         className="min-w-0 rounded-xl p-6"
-                        style={{ background: '#fff', border: '1px solid rgba(23,20,79,0.08)' }}
+                        style={{ background: '#102025', border: '1px solid rgba(184,227,220,0.08)' }}
                       >
                         <h2
                           className="text-base font-bold mb-2"
-                          style={{ color: '#17144F', fontFamily: 'Syne Variable, Syne, sans-serif' }}
+                          style={{ color: '#edf7f4', fontFamily: 'Arial, sans-serif' }}
                         >
                           Verify report
                         </h2>
-                        <p className="text-xs mb-4" style={{ color: '#5B6178' }}>
+                        <p className="text-xs mb-4" style={{ color: '#a5baba' }}>
                           Verify the API-issued report hash on the server, or simulate a 1-point tamper check.
                         </p>
 
                         {isNetworkFallback ? (
-                          <p className="text-xs font-mono" style={{ color: '#5B6178', fontFamily: 'DM Mono, monospace' }}>
+                          <p className="text-xs font-mono" style={{ color: '#a5baba', fontFamily: 'DM Mono, monospace' }}>
                             Disabled in offline Demo data mode — start the backend API to verify reports.
                           </p>
                         ) : (
@@ -2016,11 +1917,11 @@ export function Demo() {
                                 onClick={() => handleVerifyReport(false)}
                                 className="px-4 py-2 min-h-[44px] rounded-lg text-xs font-semibold transition-colors duration-150"
                                 style={{
-                                  background: '#17144F',
-                                  color: '#EDF0F7',
+                                  background: '#85f5cc',
+                                  color: '#071614',
                                   border: 'none',
                                   cursor: verifyLoading || !reportSha256 ? 'not-allowed' : 'pointer',
-                                  fontFamily: 'Syne Variable, Syne, sans-serif',
+                                  fontFamily: 'Arial, sans-serif',
                                 }}
                               >
                                 Verify
@@ -2031,9 +1932,9 @@ export function Demo() {
                                 onClick={() => handleVerifyReport(true)}
                                 className="px-4 py-2 min-h-[44px] rounded-lg text-xs font-mono border transition-colors duration-150"
                                 style={{
-                                  borderColor: '#E2554F',
-                                  color: '#B8332E',
-                                  background: '#fff',
+                                  borderColor: '#ff8b7e',
+                                  color: '#ffa096',
+                                  background: '#102025',
                                   cursor: verifyLoading || !reportSha256 ? 'not-allowed' : 'pointer',
                                   fontFamily: 'DM Mono, monospace',
                                 }}
@@ -2047,7 +1948,7 @@ export function Demo() {
                                 className="mt-4 p-3 rounded-lg text-xs font-mono"
                                 style={{
                                   background: verifyResult.valid ? 'rgba(29,156,134,0.1)' : 'rgba(226,85,79,0.1)',
-                                  color: verifyResult.valid ? '#147564' : '#B8332E',
+                                  color: verifyResult.valid ? '#85f5cc' : '#ffa096',
                                   fontFamily: 'DM Mono, monospace',
                                 }}
                                 role="status"
@@ -2063,7 +1964,7 @@ export function Demo() {
                             )}
 
                             {verifyError && (
-                              <p className="mt-3 text-xs font-mono" style={{ color: '#B8332E', fontFamily: 'DM Mono, monospace' }} role="alert">
+                              <p className="mt-3 text-xs font-mono" style={{ color: '#ffa096', fontFamily: 'DM Mono, monospace' }} role="alert">
                                 {verifyError}
                               </p>
                             )}
@@ -2074,16 +1975,16 @@ export function Demo() {
                       {/* Evidence pack card */}
                       <div
                         className="min-w-0 rounded-xl p-6 flex flex-col justify-between"
-                        style={{ background: '#fff', border: '1px solid rgba(23,20,79,0.08)' }}
+                        style={{ background: '#102025', border: '1px solid rgba(184,227,220,0.08)' }}
                       >
                         <div>
                           <h2
                             className="text-base font-bold mb-2"
-                            style={{ color: '#17144F', fontFamily: 'Syne Variable, Syne, sans-serif' }}
+                            style={{ color: '#edf7f4', fontFamily: 'Arial, sans-serif' }}
                           >
                             Evidence pack
                           </h2>
-                          <p className="text-xs mb-4" style={{ color: '#5B6178' }}>
+                          <p className="text-xs mb-4" style={{ color: '#a5baba' }}>
                             Cryptographic evidence pack containing report payload, canonicalization, and bands.
                           </p>
 
@@ -2093,11 +1994,11 @@ export function Demo() {
                             onClick={handleDownloadEvidence}
                             className="w-full py-2.5 min-h-[44px] rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition-colors duration-150"
                             style={{
-                              background: !reportId || downloadingEvidence ? 'rgba(23,20,79,0.5)' : '#17144F',
-                              color: '#EDF0F7',
+                              background: !reportId || downloadingEvidence ? 'rgba(184,227,220,0.5)' : '#85f5cc',
+                              color: '#071614',
                               border: 'none',
                               cursor: !reportId || downloadingEvidence ? 'not-allowed' : 'pointer',
-                              fontFamily: 'Syne Variable, Syne, sans-serif',
+                              fontFamily: 'Arial, sans-serif',
                             }}
                             aria-label="Download evidence (JSON)"
                           >
@@ -2115,20 +2016,20 @@ export function Demo() {
                           </button>
 
                           {evidenceError && (
-                            <p className="mt-2 text-xs font-mono" style={{ color: '#B8332E', fontFamily: 'DM Mono, monospace' }} role="alert">
+                            <p className="mt-2 text-xs font-mono" style={{ color: '#ffa096', fontFamily: 'DM Mono, monospace' }} role="alert">
                               {evidenceError}
                             </p>
                           )}
                         </div>
 
-                        <div className="mt-4 pt-4 border-t" style={{ borderColor: 'rgba(23,20,79,0.08)' }}>
-                          <div className="text-xs mb-1.5" style={{ color: '#5B6178', fontFamily: 'DM Mono, monospace' }}>
+                        <div className="mt-4 pt-4 border-t" style={{ borderColor: 'rgba(184,227,220,0.08)' }}>
+                          <div className="text-xs mb-1.5" style={{ color: '#a5baba', fontFamily: 'DM Mono, monospace' }}>
                             Verify without trusting our server:
                           </div>
                           <div className="flex items-center gap-2 mb-2">
                             <code
                               className="flex-1 text-xs p-2 rounded break-all"
-                              style={{ background: 'rgba(23,20,79,0.05)', color: '#17144F', fontFamily: 'DM Mono, monospace' }}
+                              style={{ background: 'rgba(184,227,220,0.05)', color: '#85f5cc', fontFamily: 'DM Mono, monospace' }}
                             >
                               python scripts/verify_evidence.py evidence_{reportId || '&lt;reportId&gt;'}.json
                             </code>
@@ -2137,9 +2038,9 @@ export function Demo() {
                               onClick={handleCopyVerifyEvidenceCmd}
                               className="px-3 py-2 min-h-[44px] min-w-[44px] rounded border shrink-0 text-xs font-mono inline-flex items-center justify-center gap-1.5 transition-colors"
                               style={{
-                                borderColor: 'rgba(23,20,79,0.2)',
-                                background: '#fff',
-                                color: '#17144F',
+                                borderColor: 'rgba(184,227,220,0.2)',
+                                background: '#102025',
+                                color: '#edf7f4',
                                 cursor: 'pointer',
                                 fontFamily: 'DM Mono, monospace',
                               }}
@@ -2149,7 +2050,7 @@ export function Demo() {
                               <span>{copiedVerifyEvidenceCmd ? 'Copied' : 'Copy'}</span>
                             </button>
                           </div>
-                          <p className="text-xs font-mono" style={{ color: '#8C5808', fontFamily: 'DM Mono, monospace' }}>
+                          <p className="text-xs font-mono" style={{ color: '#ffc581', fontFamily: 'DM Mono, monospace' }}>
                             Demo and fixture data only.
                           </p>
                         </div>
@@ -2159,20 +2060,20 @@ export function Demo() {
                     {/* Local attestation card */}
                     <div
                       className="min-w-0 rounded-xl p-6"
-                      style={{ background: '#17144F', color: '#EDF0F7' }}
+                      style={{ background: '#0d2024', color: '#eefbf6' }}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
                         <h2
                           className="text-base font-bold"
-                          style={{ color: '#EDF0F7', fontFamily: 'Syne Variable, Syne, sans-serif' }}
+                          style={{ color: '#efffff', fontFamily: 'Arial, sans-serif' }}
                         >
                           Local attestation
                         </h2>
                         <span
                           className="px-2.5 py-0.5 rounded text-xs font-mono"
                           style={{
-                            background: 'rgba(242,169,59,0.2)',
-                            color: '#F2A93B',
+                            background: 'rgba(133,245,204,0.2)',
+                            color: '#85f5cc',
                             fontFamily: 'DM Mono, monospace',
                           }}
                         >
@@ -2188,7 +2089,7 @@ export function Demo() {
                             </div>
                             <code
                               className="block text-xs p-2 rounded break-all"
-                              style={{ background: 'rgba(255,255,255,0.08)', color: '#F2A93B', fontFamily: 'DM Mono, monospace' }}
+                              style={{ background: 'rgba(255,255,255,0.08)', color: '#85f5cc', fontFamily: 'DM Mono, monospace' }}
                             >
                               {reportHash}
                             </code>
@@ -2201,7 +2102,7 @@ export function Demo() {
                             <div className="flex items-center gap-2">
                               <code
                                 className="flex-1 text-xs p-2 rounded break-all"
-                                style={{ background: 'rgba(255,255,255,0.08)', color: '#F2A93B', fontFamily: 'DM Mono, monospace' }}
+                                style={{ background: 'rgba(255,255,255,0.08)', color: '#85f5cc', fontFamily: 'DM Mono, monospace' }}
                               >
                                 {attestCmd}
                               </code>
@@ -2212,7 +2113,7 @@ export function Demo() {
                                 style={{
                                   borderColor: 'rgba(237,240,247,0.25)',
                                   background: 'transparent',
-                                  color: '#EDF0F7',
+                                  color: '#efffff',
                                   cursor: 'pointer',
                                   fontFamily: 'DM Mono, monospace',
                                 }}
@@ -2237,12 +2138,12 @@ export function Demo() {
                     {/* Analyst review */}
                     <div
                       className="min-w-0 rounded-xl p-6"
-                      style={{ background: '#fff', border: '1px solid rgba(23,20,79,0.08)' }}
+                      style={{ background: '#102025', border: '1px solid rgba(184,227,220,0.08)' }}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                         <h2
                           className="text-base font-bold"
-                          style={{ color: '#17144F', fontFamily: 'Syne Variable, Syne, sans-serif' }}
+                          style={{ color: '#edf7f4', fontFamily: 'Arial, sans-serif' }}
                         >
                           Analyst review
                         </h2>
@@ -2254,13 +2155,13 @@ export function Demo() {
                                 ? 'rgba(29,156,134,0.12)'
                                 : currentDecision === 'rejected'
                                   ? 'rgba(226,85,79,0.12)'
-                                  : 'rgba(242,169,59,0.18)',
+                                  : 'rgba(133,245,204,0.18)',
                             color:
                               currentDecision === 'approved'
-                                ? '#147564'
+                                ? '#85f5cc'
                                 : currentDecision === 'rejected'
-                                  ? '#B8332E'
-                                  : '#8C5808',
+                                  ? '#ffa096'
+                                  : '#ffc581',
                             fontFamily: 'DM Mono, monospace',
                           }}
                           role="status"
@@ -2273,14 +2174,14 @@ export function Demo() {
                         </span>
                       </div>
 
-                      <p className="text-xs mb-4" style={{ color: '#5B6178' }}>
+                      <p className="text-xs mb-4" style={{ color: '#a5baba' }}>
                         Draft report. A human compliance officer decides.
                       </p>
 
                       {!isAuthenticated && (
                         <div
                           className="mb-4 p-3 rounded-lg flex items-center justify-between gap-3 text-xs"
-                          style={{ background: 'rgba(242,169,59,0.1)', border: '1px solid rgba(242,169,59,0.3)', color: '#8C5808' }}
+                          style={{ background: 'rgba(133,245,204,0.1)', border: '1px solid rgba(133,245,204,0.3)', color: '#ffc581' }}
                         >
                           <span>Sign in as a compliance analyst to save signed decisions to the immutable audit log.</span>
                           <button
@@ -2294,7 +2195,7 @@ export function Demo() {
                       )}
 
                       {isNetworkFallback ? (
-                        <p className="text-xs font-mono" style={{ color: '#5B6178', fontFamily: 'DM Mono, monospace' }}>
+                        <p className="text-xs font-mono" style={{ color: '#a5baba', fontFamily: 'DM Mono, monospace' }}>
                           Disabled in offline Demo data mode — start the backend API to record analyst review.
                         </p>
                       ) : (
@@ -2308,9 +2209,9 @@ export function Demo() {
                               aria-label="Analyst name"
                               className="min-h-[44px] rounded-lg px-3 py-2 text-xs border"
                               style={{
-                                background: '#fff',
-                                borderColor: 'rgba(23,20,79,0.18)',
-                                color: '#17144F',
+                                background: '#102025',
+                                borderColor: 'rgba(184,227,220,0.18)',
+                                color: '#edf7f4',
                                 fontFamily: 'DM Mono, monospace',
                               }}
                             />
@@ -2322,9 +2223,9 @@ export function Demo() {
                               aria-label="Review note"
                               className="min-h-[44px] rounded-lg px-3 py-2 text-xs border"
                               style={{
-                                background: '#fff',
-                                borderColor: 'rgba(23,20,79,0.18)',
-                                color: '#17144F',
+                                background: '#102025',
+                                borderColor: 'rgba(184,227,220,0.18)',
+                                color: '#edf7f4',
                                 fontFamily: 'DM Mono, monospace',
                               }}
                             />
@@ -2345,9 +2246,9 @@ export function Demo() {
                                 onClick={() => handleApprove(btn.id)}
                                 className="px-3.5 py-2 min-h-[44px] rounded-lg text-xs font-mono border transition-colors duration-150"
                                 style={{
-                                  background: currentDecision === btn.id ? '#17144F' : '#EDF0F7',
-                                  color: currentDecision === btn.id ? '#EDF0F7' : '#17144F',
-                                  borderColor: currentDecision === btn.id ? '#17144F' : 'rgba(23,20,79,0.18)',
+                                  background: currentDecision === btn.id ? '#85f5cc' : '#071614',
+                                  color: currentDecision === btn.id ? '#071614' : '#edf7f4',
+                                  borderColor: currentDecision === btn.id ? '#edf7f4' : 'rgba(184,227,220,0.18)',
                                   cursor: approvalLoading ? 'not-allowed' : 'pointer',
                                   fontFamily: 'DM Mono, monospace',
                                 }}
@@ -2358,7 +2259,7 @@ export function Demo() {
                           </div>
 
                           {approvalError && (
-                            <p className="text-xs font-mono" style={{ color: '#B8332E', fontFamily: 'DM Mono, monospace' }} role="alert">
+                            <p className="text-xs font-mono" style={{ color: '#ffa096', fontFamily: 'DM Mono, monospace' }} role="alert">
                               {approvalError}
                             </p>
                           )}
@@ -2369,19 +2270,19 @@ export function Demo() {
                     {/* Feedback */}
                     <div
                       className="min-w-0 rounded-xl p-6"
-                      style={{ background: '#fff', border: '1px solid rgba(23,20,79,0.08)' }}
+                      style={{ background: '#102025', border: '1px solid rgba(184,227,220,0.08)' }}
                     >
                       <h2
                         className="text-base font-bold mb-2"
-                        style={{ color: '#17144F', fontFamily: 'Syne Variable, Syne, sans-serif' }}
+                        style={{ color: '#edf7f4', fontFamily: 'Arial, sans-serif' }}
                       >
                         Analyst feedback
                       </h2>
-                      <p className="text-xs mb-4" style={{ color: '#5B6178' }}>
+                      <p className="text-xs mb-4" style={{ color: '#a5baba' }}>
                         Record whether this screening outcome matches your analyst review.
                       </p>
                       {isNetworkFallback ? (
-                        <p className="text-xs font-mono" style={{ color: '#5B6178', fontFamily: 'DM Mono, monospace' }}>
+                        <p className="text-xs font-mono" style={{ color: '#a5baba', fontFamily: 'DM Mono, monospace' }}>
                           Disabled in offline Demo data mode — start the backend API to submit feedback.
                         </p>
                       ) : (
@@ -2403,9 +2304,9 @@ export function Demo() {
                                   onClick={() => handleFeedback(btn.id)}
                                   className="px-3.5 py-2 min-h-[44px] rounded-lg text-xs font-mono border transition-colors duration-150"
                                   style={{
-                                    background: selected ? '#17144F' : '#EDF0F7',
-                                    color: selected ? '#EDF0F7' : '#17144F',
-                                    borderColor: selected ? '#17144F' : 'rgba(23,20,79,0.18)',
+                                    background: selected ? '#85f5cc' : '#071614',
+                                    color: selected ? '#071614' : '#edf7f4',
+                                    borderColor: selected ? '#edf7f4' : 'rgba(184,227,220,0.18)',
                                     cursor: submittingFeedback ? 'not-allowed' : 'pointer',
                                     fontFamily: 'DM Mono, monospace',
                                   }}
@@ -2416,12 +2317,12 @@ export function Demo() {
                             })}
                           </div>
                           {feedbackSent && (
-                            <p className="mt-3 text-xs font-mono" style={{ color: '#147564', fontFamily: 'DM Mono, monospace' }} role="status">
+                            <p className="mt-3 text-xs font-mono" style={{ color: '#85f5cc', fontFamily: 'DM Mono, monospace' }} role="status">
                               Feedback recorded ({feedbackSent.replace('_', ' ')})
                             </p>
                           )}
                           {feedbackError && (
-                            <p className="mt-3 text-xs font-mono" style={{ color: '#B8332E', fontFamily: 'DM Mono, monospace' }} role="alert">
+                            <p className="mt-3 text-xs font-mono" style={{ color: '#ffa096', fontFamily: 'DM Mono, monospace' }} role="alert">
                               {feedbackError}
                             </p>
                           )}
@@ -2441,28 +2342,28 @@ export function Demo() {
                 <div
                   className="rounded-xl p-6 sm:p-7 border shadow-sm"
                   style={{
-                    background: '#17144F',
-                    borderColor: 'rgba(242,169,59,0.3)',
-                    color: '#EDF0F7',
+                    background: '#10262a',
+                    borderColor: 'rgba(133,245,204,0.3)',
+                    color: '#efffff',
                   }}
                 >
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div className="max-w-xl">
-                      <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono font-medium mb-3" style={{ background: 'rgba(242,169,59,0.15)', color: '#F2A93B' }}>
-                        <span>Protected Feature</span>
+                      <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono font-medium mb-3" style={{ background: 'rgba(133,245,204,0.15)', color: '#85f5cc' }}>
+                        <span>Batch screening</span>
                       </div>
-                      <h2 className="text-xl sm:text-2xl font-bold mb-2 text-white" style={{ fontFamily: 'Syne Variable, Syne, sans-serif' }}>
-                        Batch CSV Screening & Portfolio Monitoring
+                      <h2 className="text-xl sm:text-2xl font-bold mb-2 text-white" style={{ fontFamily: 'Arial, sans-serif' }}>
+                        Screen a list of wallets
                       </h2>
                       <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
-                        Screen up to 10,000 counterparty wallets simultaneously, export regulatory CSV compliance packs, and access automated webhook monitoring. Available with a free TATHYA account.
+                        Upload a CSV to check multiple addresses and download the results. Try the sample file below or sign in to screen your own list.
                       </p>
                       <div className="flex flex-wrap gap-3">
                         <button
                           type="button"
                           onClick={() => openAuthModal('login')}
                           className="px-5 py-2.5 rounded-lg text-xs font-semibold transition-colors"
-                          style={{ background: '#F2A93B', color: '#17144F', fontFamily: 'Syne Variable, Syne, sans-serif' }}
+                          style={{ background: '#85f5cc', color: '#071614', fontFamily: 'Arial, sans-serif' }}
                         >
                           Sign in to access Batch CSV
                         </button>
@@ -2470,7 +2371,7 @@ export function Demo() {
                           type="button"
                           onClick={() => openAuthModal('register')}
                           className="px-5 py-2.5 rounded-lg text-xs font-semibold border transition-colors text-white"
-                          style={{ borderColor: 'rgba(237,240,247,0.3)', fontFamily: 'Syne Variable, Syne, sans-serif' }}
+                          style={{ borderColor: 'rgba(237,240,247,0.3)', fontFamily: 'Arial, sans-serif' }}
                         >
                           Create Free Account
                         </button>
@@ -2484,7 +2385,7 @@ export function Demo() {
                         onClick={() => runBatchCsv(SAMPLE_CSV)}
                         disabled={batchLoading}
                         className="w-full py-2 px-3 rounded text-xs font-mono border text-center transition-colors hover:bg-white/10"
-                        style={{ borderColor: 'rgba(237,240,247,0.2)', color: '#EDF0F7' }}
+                        style={{ borderColor: 'rgba(237,240,247,0.2)', color: '#efffff' }}
                       >
                         {batchLoading ? 'Processing batch…' : 'Run sample CSV (3 addresses)'}
                       </button>
@@ -2495,17 +2396,17 @@ export function Demo() {
 
               <div
                 className="rounded-xl p-6"
-                style={{ background: '#fff', border: '1px solid rgba(23,20,79,0.08)' }}
+                style={{ background: '#102025', border: '1px solid rgba(184,227,220,0.08)' }}
               >
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                   <div>
                     <h2
                       className="text-base font-bold mb-1"
-                      style={{ color: '#17144F', fontFamily: 'Syne Variable, Syne, sans-serif' }}
+                      style={{ color: '#edf7f4', fontFamily: 'Arial, sans-serif' }}
                     >
                       Upload wallet CSV
                     </h2>
-                    <p className="text-xs" style={{ color: '#5B6178' }}>
+                    <p className="text-xs" style={{ color: '#a5baba' }}>
                       One Ethereum address per row (first column). Submits to POST /v1/batch.
                     </p>
                   </div>
@@ -2514,9 +2415,9 @@ export function Demo() {
                     <label
                       className="px-4 py-2 min-h-[44px] rounded-lg text-xs font-semibold inline-flex items-center gap-2 cursor-pointer"
                       style={{
-                        background: '#17144F',
-                        color: '#EDF0F7',
-                        fontFamily: 'Syne Variable, Syne, sans-serif',
+                        background: '#85f5cc',
+                        color: '#071614',
+                        fontFamily: 'Arial, sans-serif',
                       }}
                     >
                       <Upload size={14} aria-hidden="true" />
@@ -2529,26 +2430,26 @@ export function Demo() {
                         aria-label="Upload CSV file of wallet addresses"
                       />
                     </label>
-                    <button
+                    {isAuthenticated && <button
                       type="button"
                       onClick={() => runBatchCsv(SAMPLE_CSV)}
                       disabled={batchLoading}
                       className="px-4 py-2 min-h-[44px] rounded-lg text-xs font-mono border"
                       style={{
-                        borderColor: 'rgba(23,20,79,0.25)',
-                        background: '#EDF0F7',
-                        color: '#17144F',
+                        borderColor: 'rgba(184,227,220,0.25)',
+                        background: '#071614',
+                        color: '#edf7f4',
                         cursor: batchLoading ? 'not-allowed' : 'pointer',
                         fontFamily: 'DM Mono, monospace',
                       }}
                     >
                       Run sample CSV (3 addresses)
-                    </button>
+                    </button>}
                   </div>
                 </div>
 
                 {batchLoading && (
-                  <div className="mt-4 flex items-center gap-2 text-xs font-mono" style={{ color: '#5B6178', fontFamily: 'DM Mono, monospace' }}>
+                  <div className="mt-4 flex items-center gap-2 text-xs font-mono" style={{ color: '#a5baba', fontFamily: 'DM Mono, monospace' }}>
                     <Loader2 size={14} className={reduced ? '' : 'animate-spin'} aria-hidden="true" />
                     Processing batch…
                   </div>
@@ -2557,7 +2458,7 @@ export function Demo() {
                 {batchError && (
                   <div
                     className="mt-4 p-3 rounded-lg flex items-center gap-2 text-xs"
-                    style={{ background: 'rgba(226,85,79,0.1)', color: '#B8332E' }}
+                    style={{ background: 'rgba(226,85,79,0.1)', color: '#ffa096' }}
                     role="alert"
                   >
                     <AlertTriangle size={14} aria-hidden="true" />
@@ -2569,15 +2470,15 @@ export function Demo() {
                   <div
                     className="mt-4 p-3.5 rounded-lg text-xs font-mono flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
                     style={{
-                      background: 'rgba(242,169,59,0.16)',
-                      border: '1px solid rgba(242,169,59,0.45)',
-                      color: '#8C5808',
+                      background: 'rgba(133,245,204,0.16)',
+                      border: '1px solid rgba(133,245,204,0.45)',
+                      color: '#ffc581',
                       fontFamily: 'DM Mono, monospace',
                     }}
                     role="status"
                   >
                     <div className="flex items-center gap-2">
-                      <AlertTriangle size={15} aria-hidden="true" className="shrink-0 text-[#F2A93B]" />
+                      <AlertTriangle size={15} aria-hidden="true" className="shrink-0 text-[#85f5cc]" />
                       <span>The API is waking up (free hosting can take about a minute).</span>
                     </div>
                     <button
@@ -2585,8 +2486,8 @@ export function Demo() {
                       onClick={handleRetry}
                       className="px-3 py-1.5 rounded min-h-[36px] font-semibold text-xs transition-colors shrink-0"
                       style={{
-                        background: '#F2A93B',
-                        color: '#17144F',
+                        background: '#85f5cc',
+                        color: '#071614',
                         cursor: 'pointer',
                         fontFamily: 'DM Mono, monospace',
                       }}
@@ -2601,9 +2502,9 @@ export function Demo() {
                   <div
                     className="mt-4 p-3 rounded-lg text-xs font-mono"
                     style={{
-                      background: 'rgba(242,169,59,0.16)',
-                      border: '1px solid rgba(242,169,59,0.45)',
-                      color: '#8C5808',
+                      background: 'rgba(133,245,204,0.16)',
+                      border: '1px solid rgba(133,245,204,0.45)',
+                      color: '#ffc581',
                       fontFamily: 'DM Mono, monospace',
                     }}
                     role="status"
@@ -2616,13 +2517,13 @@ export function Demo() {
               {batchResults.length > 0 && (
                 <div
                   className="rounded-xl p-6"
-                  style={{ background: '#fff', border: '1px solid rgba(23,20,79,0.08)' }}
+                  style={{ background: '#102025', border: '1px solid rgba(184,227,220,0.08)' }}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                     <div className="flex items-center gap-3">
                       <h2
                         className="text-base font-bold"
-                        style={{ color: '#17144F', fontFamily: 'Syne Variable, Syne, sans-serif' }}
+                        style={{ color: '#edf7f4', fontFamily: 'Arial, sans-serif' }}
                       >
                         Batch results ({batchResults.length})
                       </h2>
@@ -2630,8 +2531,8 @@ export function Demo() {
                         className="px-2.5 py-0.5 rounded text-xs font-mono"
                         style={
                           batchNotice
-                            ? { background: 'rgba(242,169,59,0.18)', color: '#8C5808', fontFamily: 'DM Mono, monospace' }
-                            : { background: 'rgba(29,156,134,0.12)', color: '#147564', fontFamily: 'DM Mono, monospace' }
+                            ? { background: 'rgba(133,245,204,0.18)', color: '#ffc581', fontFamily: 'DM Mono, monospace' }
+                            : { background: 'rgba(29,156,134,0.12)', color: '#85f5cc', fontFamily: 'DM Mono, monospace' }
                         }
                       >
                         {batchNotice ? 'Demo data' : 'API response'}
@@ -2643,11 +2544,11 @@ export function Demo() {
                       onClick={downloadBatchCsv}
                       className="px-4 py-2 min-h-[44px] rounded-lg text-xs font-semibold inline-flex items-center gap-2"
                       style={{
-                        background: '#F2A93B',
-                        color: '#17144F',
+                        background: '#85f5cc',
+                        color: '#071614',
                         border: 'none',
                         cursor: 'pointer',
-                        fontFamily: 'Syne Variable, Syne, sans-serif',
+                        fontFamily: 'Arial, sans-serif',
                       }}
                     >
                       <Download size={14} aria-hidden="true" />
@@ -2658,7 +2559,7 @@ export function Demo() {
                   <div className="overflow-x-auto max-w-full">
                     <table className="w-full text-left border-collapse text-xs font-mono" style={{ fontFamily: 'DM Mono, monospace' }}>
                       <thead>
-                        <tr style={{ borderBottom: '1px solid rgba(23,20,79,0.12)', color: '#5B6178' }}>
+                        <tr style={{ borderBottom: '1px solid rgba(184,227,220,0.12)', color: '#a5baba' }}>
                           <th className="py-2 pr-4">Address</th>
                           <th className="py-2 pr-4">Score</th>
                           <th className="py-2 pr-4">Band</th>
@@ -2670,19 +2571,19 @@ export function Demo() {
                         {batchResults.map((row, i) => {
                           if (isBatchErrorRow(row)) {
                             return (
-                              <tr key={`${row.address}-${i}`} style={{ borderBottom: '1px solid rgba(23,20,79,0.06)' }}>
-                                <td className="py-2.5 pr-4 break-all" style={{ color: '#17144F' }}>{row.address}</td>
-                                <td className="py-2.5 pr-4" style={{ color: '#5B6178' }}>—</td>
-                                <td className="py-2.5 pr-4" style={{ color: '#B8332E' }}>error</td>
-                                <td className="py-2.5 pr-4" style={{ color: '#5B6178' }}>—</td>
-                                <td className="py-2.5" style={{ color: '#B8332E' }} role="alert">
+                              <tr key={`${row.address}-${i}`} style={{ borderBottom: '1px solid rgba(184,227,220,0.06)' }}>
+                                <td className="py-2.5 pr-4 break-all" style={{ color: '#edf7f4' }}>{row.address}</td>
+                                <td className="py-2.5 pr-4" style={{ color: '#a5baba' }}>—</td>
+                                <td className="py-2.5 pr-4" style={{ color: '#ffa096' }}>error</td>
+                                <td className="py-2.5 pr-4" style={{ color: '#a5baba' }}>—</td>
+                                <td className="py-2.5" style={{ color: '#ffa096' }} role="alert">
                                   {row.error.message || row.error.error}
                                 </td>
                               </tr>
                             );
                           }
                           return (
-                            <tr key={`${row.address}-${i}`} style={{ borderBottom: '1px solid rgba(23,20,79,0.06)', color: '#17144F' }}>
+                            <tr key={`${row.address}-${i}`} style={{ borderBottom: '1px solid rgba(184,227,220,0.06)', color: '#edf7f4' }}>
                               <td className="py-2.5 pr-4 break-all">{row.address}</td>
                               <td className="py-2.5 pr-4 font-bold tabular-nums">{row.score}</td>
                               <td className="py-2.5 pr-4">{row.band}</td>
@@ -2691,7 +2592,7 @@ export function Demo() {
                                   className="inline-block px-2 py-0.5 rounded"
                                   style={{
                                     background: row.sanctions_hit ? 'rgba(226,85,79,0.12)' : 'rgba(29,156,134,0.12)',
-                                    color: row.sanctions_hit ? '#B8332E' : '#147564',
+                                    color: row.sanctions_hit ? '#ffa096' : '#85f5cc',
                                   }}
                                 >
                                   {row.sanctions_hit ? 'hit' : 'clear'}
@@ -2715,13 +2616,13 @@ export function Demo() {
               <div
                 className="rounded-xl p-6 sm:p-7 border shadow-sm"
                 style={{
-                  background: '#fff',
-                  borderColor: 'rgba(23,20,79,0.08)',
+                  background: '#102025',
+                  borderColor: 'rgba(184,227,220,0.08)',
                 }}
               >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b" style={{ borderColor: 'rgba(23,20,79,0.08)' }}>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b" style={{ borderColor: 'rgba(184,227,220,0.08)' }}>
                   <div>
-                    <h2 className="text-xl sm:text-2xl font-bold" style={{ color: '#17144F', fontFamily: 'Syne Variable, Syne, sans-serif' }}>
+                    <h2 className="text-xl sm:text-2xl font-bold" style={{ color: '#edf7f4', fontFamily: 'Arial, sans-serif' }}>
                       My Saved Investigations
                     </h2>
                     <p className="text-xs sm:text-sm text-slate-500 mt-1">
@@ -2734,9 +2635,9 @@ export function Demo() {
                       onClick={() => setActiveTab('single')}
                       className="px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer"
                       style={{
-                        background: '#17144F',
-                        color: '#EDF0F7',
-                        fontFamily: 'Syne Variable, Syne, sans-serif',
+                        background: '#85f5cc',
+                        color: '#071614',
+                        fontFamily: 'Arial, sans-serif',
                       }}
                     >
                       Screen new wallet
@@ -2755,13 +2656,13 @@ export function Demo() {
                       type="button"
                       onClick={() => setActiveTab('single')}
                       className="px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer"
-                      style={{ background: '#F2A93B', color: '#17144F', fontFamily: 'Syne Variable, Syne, sans-serif' }}
+                      style={{ background: '#85f5cc', color: '#071614', fontFamily: 'Arial, sans-serif' }}
                     >
                       Screen a wallet now
                     </button>
                   </div>
                 ) : (
-                  <div className="divide-y" style={{ borderColor: 'rgba(23,20,79,0.06)' }}>
+                  <div className="divide-y" style={{ borderColor: 'rgba(184,227,220,0.06)' }}>
                     {savedInvestigations.map(inv => (
                       <div key={inv.id} className="py-4.5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-slate-50/50 -mx-4 px-4 rounded-lg transition-colors">
                         <div className="space-y-1.5 min-w-0 flex-1">
@@ -2781,8 +2682,8 @@ export function Demo() {
                             <span
                               className="px-2 py-0.5 rounded text-[10px] font-mono uppercase"
                               style={{
-                                background: inv.data_mode === 'live' ? 'rgba(29,156,134,0.1)' : 'rgba(242,169,59,0.15)',
-                                color: inv.data_mode === 'live' ? '#147564' : '#8C5808',
+                                background: inv.data_mode === 'live' ? 'rgba(29,156,134,0.1)' : 'rgba(133,245,204,0.15)',
+                                color: inv.data_mode === 'live' ? '#85f5cc' : '#ffc581',
                               }}
                             >
                               {inv.data_mode === 'live' ? 'Live data' : 'Demo data'}
@@ -2817,9 +2718,9 @@ export function Demo() {
                             onClick={() => handleReopenInvestigation(inv)}
                             className="px-3.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors border cursor-pointer"
                             style={{
-                              borderColor: 'rgba(23,20,79,0.2)',
-                              color: '#17144F',
-                              background: '#fff',
+                              borderColor: 'rgba(184,227,220,0.2)',
+                              color: '#edf7f4',
+                              background: '#102025',
                             }}
                           >
                             <FolderOpen size={13} />
@@ -2834,8 +2735,8 @@ export function Demo() {
                             }}
                             className="px-3.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                             style={{
-                              background: '#17144F',
-                              color: '#EDF0F7',
+                              background: '#85f5cc',
+                              color: '#071614',
                             }}
                           >
                             <Download size={13} />
@@ -2866,22 +2767,22 @@ export function Demo() {
           {/* Usage meter */}
           <div
             className="mt-8 rounded-xl p-5"
-            style={{ background: 'rgba(23,20,79,0.04)', border: '1px solid rgba(23,20,79,0.08)' }}
+            style={{ background: 'rgba(184,227,220,0.04)', border: '1px solid rgba(184,227,220,0.08)' }}
           >
             <div className="flex items-center justify-between mb-2">
               <h2
                 className="text-sm font-bold"
-                style={{ color: '#17144F', fontFamily: 'Syne Variable, Syne, sans-serif' }}
+                style={{ color: '#edf7f4', fontFamily: 'Arial, sans-serif' }}
               >
                 API quota usage
               </h2>
-              <span className="text-xs font-mono tabular-nums" style={{ color: '#17144F', fontFamily: 'DM Mono, monospace' }}>
+              <span className="text-xs font-mono tabular-nums" style={{ color: '#edf7f4', fontFamily: 'DM Mono, monospace' }}>
                 {checksUsed} / {quota !== null ? quota : '—'}
               </span>
             </div>
             <div
               className="h-2 rounded-full overflow-hidden"
-              style={{ background: 'rgba(23,20,79,0.1)' }}
+              style={{ background: 'rgba(184,227,220,0.1)' }}
               role="progressbar"
               aria-label="API checks used"
               aria-valuenow={checksUsed}
@@ -2892,14 +2793,14 @@ export function Demo() {
                 className="h-2 rounded-full"
                 style={{
                   width: `${usagePct}%`,
-                  background: usagePct >= 80 ? '#E2554F' : '#1D9C86',
+                  background: usagePct >= 80 ? '#ff8b7e' : '#61d9b5',
                 }}
               />
             </div>
           </div>
         </div>
       </main>
-      <Footer />
+      <footer className="studio-end"><span>{BRAND.name} / Risk intelligence</span><a href={"mailto:"+BRAND.partnerEmail}>Contact support ↗</a></footer>
     </>
   );
 }

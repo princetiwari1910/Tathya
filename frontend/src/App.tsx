@@ -31,7 +31,7 @@ function DemoFallback() {
   return (
     <div
       className="min-h-screen flex items-center justify-center pt-24 px-6 text-sm"
-      style={{ background: '#EDF0F7', color: '#17144F', fontFamily: 'DM Mono, monospace' }}
+      style={{ background: '#070f12', color: '#85f5cc', fontFamily: 'DM Mono, monospace' }}
       role="status"
     >
       Loading demo...
