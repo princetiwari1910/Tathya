@@ -1,0 +1,378 @@
+.tathya {
+  --mint: #85f5cc;
+  --line: #ffffff22;
+  color: #f5faf8;
+  background: #070f12;
+  font:
+    16px/1.5 Arial,
+    sans-serif;
+  overflow: clip;
+}
+.tathya .wrap {
+  width: min(1180px, 88%);
+  margin: auto;
+}
+.tathya header {
+  background: #070f12f5;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--line);
+}
+.tathya :is(nav, footer) {
+  height: 84px;
+}
+.tathya :is(.row, .actions, .links, .word, .cta, .ghost, summary, .tabs) {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.tathya :is(.row, summary) {
+  justify-content: space-between;
+}
+.tathya .word {
+  letter-spacing: -1.6px;
+  font-size: 27px;
+  font-weight: bold;
+  gap: 7px;
+}
+.tathya :is(.word svg, article svg, small, em, .contact) {
+  color: var(--mint);
+}
+.tathya :is(a, button, summary) {
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.tathya :is(button, a, summary):hover {
+  color: var(--mint);
+}
+.tathya .links {
+  gap: 36px;
+  color: #c0cbc9;
+}
+.tathya :is(nav, footer) {
+  font-size: 15px;
+}
+.tathya .toggle {
+  display: none;
+}
+.tathya :is(.cta, .ghost) {
+  border-radius: 9px;
+  gap: 12px;
+  height: 54px;
+  padding: 0 23px;
+  font-weight: 600;
+}
+.tathya .cta {
+  background: var(--mint);
+  color: #061614;
+}
+.tathya .cta:hover {
+  background: #bbffe7;
+  color: #061614;
+}
+.tathya .ghost {
+  border: 1px solid #ffffff42;
+}
+.tathya .actions svg,
+.tathya .panel svg {
+  width: 19px;
+}
+.tathya nav .cta {
+  height: 42px;
+  padding: 0 16px;
+}
+.tathya .intro {
+  background: radial-gradient(ellipse 48% 74% at 75% 48%, #0d3738, transparent);
+}
+.tathya .lead {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(620px, 49vw, 760px);
+  padding: 74px 0;
+}
+.tathya .copy {
+  position: relative;
+  z-index: 1;
+  width: 52%;
+}
+.tathya small {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font:
+    500 12px 'DM Mono',
+    monospace;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+.tathya small i {
+  background: var(--mint);
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  box-shadow: 0 0 14px #66ffd9;
+}
+.tathya h1,
+.tathya h2 {
+  font:
+    500 clamp(70px, 7.5vw, 106px)/0.99 Arial,
+    sans-serif;
+  letter-spacing: -0.073em;
+  margin: 30px 0 25px;
+}
+.tathya em {
+  font:
+    italic 1.04em/0.98 Georgia,
+    serif;
+  letter-spacing: -0.065em;
+}
+.tathya p {
+  color: #aebfbe;
+  line-height: 1.6;
+  font-size: 18px;
+  max-width: 455px;
+}
+.tathya .lead .actions {
+  margin-top: 36px;
+  gap: 14px;
+}
+.tathya .orb {
+  position: absolute;
+  width: 60%;
+  right: -6%;
+  background-image: radial-gradient(#aaffee30 0.85px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse, black 55%, transparent 74%);
+}
+.tathya .orb svg {
+  width: 100%;
+  filter: drop-shadow(0 0 12px #35ffe539);
+}
+.tathya .block,
+.tathya footer {
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 84px;
+}
+.tathya .block {
+  padding: 96px 0;
+}
+.tathya .split,
+.tathya .steps {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 7%;
+  align-items: center;
+}
+.tathya .split > * {
+  min-width: 0;
+}
+.tathya h2 {
+  font-size: clamp(44px, 4.6vw, 66px);
+  margin: 24px 0;
+  letter-spacing: -0.06em;
+}
+.tathya .panel {
+  border: 1px solid #ffffff26;
+  background: linear-gradient(135deg, #122529, #0b161a);
+  border-radius: 18px;
+  padding: 32px;
+}
+.tathya .score {
+  font-size: 64px;
+  letter-spacing: -4px;
+}
+.tathya .score span {
+  font-size: 18px;
+  color: #adbfbd;
+  letter-spacing: 0;
+}
+.tathya .meter {
+  display: flex;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff18;
+  height: 9px;
+  margin: 0 0 22px;
+}
+.tathya .factor,
+.tathya details {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+.tathya .switch {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  padding: 4px;
+  margin-top: 25px;
+  border-radius: 10px;
+}
+.tathya .switch button {
+  padding: 10px 16px;
+  border-radius: 6px;
+}
+.tathya [aria-pressed='true'] {
+  color: var(--mint);
+  background: #78ffd416;
+}
+.tathya .steps {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 85px;
+  align-items: start;
+}
+.tathya h3 {
+  font-size: 24px;
+  letter-spacing: -0.04em;
+  margin: 18px 0 8px;
+}
+.tathya article p,
+.tathya details p {
+  font-size: 16px;
+}
+.tathya .tabs {
+  gap: 6px;
+  font-size: 14px;
+}
+.tathya .tabs button {
+  padding: 8px;
+  border-radius: 5px;
+}
+.tathya pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    14px/1.8 'DM Mono',
+    monospace;
+  color: #adecda;
+  margin: 24px 0 8px;
+}
+.tathya summary {
+  font-size: 19px;
+  padding: 8px 0;
+  list-style: none;
+}
+.tathya summary::-webkit-details-marker {
+  display: none;
+}
+.tathya summary svg {
+  flex: none;
+}
+.tathya details[open] svg {
+  transform: rotate(45deg);
+}
+.tathya details p {
+  padding-bottom: 12px;
+}
+@media (max-width: 900px) {
+  .tathya .links {
+    display: none;
+  }
+  .tathya .links[data-open='true'] {
+    display: grid;
+    position: absolute;
+    inset: 100% 0 auto;
+    background: #0d1e21;
+    padding: 32px 6%;
+  }
+  .tathya .toggle {
+    display: block;
+  }
+  .tathya .actions {
+    gap: 14px;
+  }
+  .tathya .lead {
+    min-height: 530px;
+  }
+  .tathya h1 {
+    font-size: 8vw;
+  }
+  .tathya .panel {
+    padding: 20px;
+  }
+  .tathya :is(.ghost, .cta) {
+    padding: 0 14px;
+  }
+}
+@media (max-width: 760px) {
+  .tathya .lead {
+    display: block;
+    padding: 55px 0 0;
+  }
+  .tathya .copy {
+    width: 100%;
+  }
+  .tathya .orb {
+    position: relative;
+    width: 112%;
+    right: 6%;
+    margin: 0 auto;
+  }
+  .tathya .intro {
+    background: radial-gradient(
+      ellipse 65% 35% at 50% 76%,
+      #0e3635,
+      transparent
+    );
+  }
+  .tathya h1 {
+    font-size: min(16vw, 88px);
+    margin: 22px 0;
+  }
+  .tathya .split,
+  .tathya .steps {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .tathya .block {
+    padding: 58px 0;
+  }
+  .tathya .steps {
+    margin-top: 52px;
+  }
+  .tathya p {
+    font-size: 16px;
+  }
+  .tathya nav {
+    height: 68px;
+    font-size: 14px;
+  }
+  .tathya .word {
+    font-size: 22px;
+  }
+  .tathya .word svg {
+    width: 25px;
+  }
+  .tathya .actions,
+  .tathya .row,
+  .tathya .lead .actions {
+    gap: 10px;
+  }
+  .tathya .actions a {
+    font-size: 14px;
+    gap: 6px;
+    padding: 0 12px;
+  }
+  .tathya small {
+    font-size: 10px;
+  }
+  .tathya .tabs {
+    gap: 0;
+    font-size: 12px;
+  }
+  .tathya .panel {
+    padding: 16px;
+  }
+}
+@media (max-width: 390px) {
+  .tathya nav .cta svg,
+  .tathya .ghost svg {
+    display: none;
+  }
+  .tathya nav .cta {
+    padding: 0 7px;
+    font-size: 12px;
+  }
+}

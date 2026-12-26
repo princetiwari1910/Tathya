@@ -63,6 +63,7 @@ function AppRoutes() {
 }
 
 export function App() {
+  const { pathname } = useLocation();
   useLenis();
   const progressRef = useScrollProgress();
 
@@ -79,7 +80,7 @@ export function App() {
           aria-valuemax={100}
         />
 
-        <Navbar />
+        {pathname !== '/' && <Navbar />}
         <AppRoutes />
         <AuthModal />
       </MotionConfig>
