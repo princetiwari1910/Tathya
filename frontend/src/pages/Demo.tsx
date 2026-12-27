@@ -1,3 +1,6 @@
+import { useLocation } from 'react-router-dom';
+import { toast } from 'sonner';
+import NumberFlow from '@number-flow/react';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import {
   Download,
@@ -116,31 +119,6 @@ function csvCell(val: string): string {
 // ── Risk Gauge ────────────────────────────────────────────────────────────────
 function DemoGauge({ score, band }: { score: number; band: string }) {
   const reduced = useReducedMotion();
-  const [displayed, setDisplayed] = useState(score);
-  const rafRef = useRef<number>(0);
-
-  useEffect(() => {
-    if (reduced) {
-      setDisplayed(score);
-      return;
-    }
-    setDisplayed(0);
-    const start = performance.now();
-    const duration = 900;
-    const tick = (now: number) => {
-      const p = Math.min((now - start) / duration, 1);
-      if (p >= 1) {
-        setDisplayed(score);
-        return;
-      }
-      const eased = 1 - Math.pow(1 - p, 3);
-      setDisplayed(Math.trunc(eased * score));
-      rafRef.current = requestAnimationFrame(tick);
-    };
-    rafRef.current = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafRef.current);
-  }, [score, reduced]);
-
   const radius = 70;
   const circumference = Math.PI * radius;
   const offset = circumference * (1 - score / 100);
@@ -169,7 +147,7 @@ function DemoGauge({ score, band }: { score: number; band: string }) {
         <text x="158" y="85" fontSize="8" fill="#ffa096" fontFamily="DM Mono, monospace" textAnchor="end">100</text>
       </svg>
       <div className="tabular-nums text-5xl font-black" style={{ color, fontFamily: 'Arial, sans-serif' }}>
-        {displayed}
+        <NumberFlow value={score} animated={!reduced}/>
       </div>
       <div className="text-xs tracking-widest uppercase" style={{ color: '#a5baba', fontFamily: 'DM Mono, monospace' }}>
         risk score · {bandLabel(band)}
@@ -243,7 +221,10 @@ export function Demo() {
   const [activeTab, setActiveTab] = useState<'single' | 'batch' | 'history'>('single');
 
   // Single wallet screening
-  const [address, setAddress] = useState('');
+  const guest = !isAuthenticated && !API_KEY;
+  const requested = useLocation().state?.sample;
+  const sampleAddress = [CLEAN_TEST_ADDRESS,HIGH_RISK_TEST_ADDRESS].includes(requested) ? String(requested) : '';
+  const [address, setAddress] = useState(sampleAddress);
   const [validationError, setValidationError] = useState<string | null>(null);
   const [result, setResult] = useState<RiskResult | null>(null);
   const [loading, setLoading] = useState(false);
@@ -315,6 +296,7 @@ export function Demo() {
   const batchTabRef = useRef<HTMLButtonElement>(null);
 
   const fetchUsage = useCallback(async () => {
+    if (guest) return;
     try {
       const res = await apiFetch(`${BASE}/v1/usage`, {
         headers: {
@@ -333,7 +315,7 @@ export function Demo() {
     } catch {
       // Backend unreachable; retain local counter
     }
-  }, []);
+  }, [guest]);
 
   const loadInvestigations = useCallback(async () => {
     if (!isAuthenticated) {
@@ -360,23 +342,24 @@ export function Demo() {
           'tathya_active_screening',
           JSON.stringify({
             result,
-            address,
+            address: result.address,
             reportSha256,
           })
         );
       } catch {}
     }
-  }, [result, address, reportSha256]);
+  }, [result, reportSha256]);
 
   // Restore active screening on mount
   useEffect(() => {
     try {
+      if (sampleAddress) return;
       const saved = sessionStorage.getItem('tathya_active_screening');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed?.result && parsed?.address) {
           setResult(parsed.result);
-          setAddress(parsed.address);
+          setAddress(parsed.result.address);
           if (parsed.reportSha256) setReportSha256(parsed.reportSha256);
           setSessionRestoredBanner(true);
         }
@@ -445,6 +428,7 @@ export function Demo() {
   }
 
   const fetchConfig = useCallback(async () => {
+    if (guest) return;
     try {
       const res = await apiFetch(`${BASE}/v1/config`, {
         headers: {
@@ -460,7 +444,7 @@ export function Demo() {
     } catch {
       // Optional config endpoint unreachable
     }
-  }, []);
+  }, [guest]);
 
   useEffect(() => {
     // Cold start silent warm-up (no key, errors ignored)
@@ -639,7 +623,7 @@ export function Demo() {
       setLoading(false);
       fetchUsage();
       loadExplain(trimmed);
-      ensureReportForAddress(data);
+      if (!guest) ensureReportForAddress(data);
       return;
     } catch {
       setWakingUpBanner(true);
@@ -923,6 +907,7 @@ export function Demo() {
     lastRetryRef.current = () => runBatchCsv(csvText, file);
 
     if (!file && csvText === SAMPLE_CSV) {
+      toast.success('3 sample wallets screened');
       setBatchNotice('Demo data · Three sample addresses screened locally.');
       setBatchResults([cleanWallet, highRiskWallet, defaultWallet].map(wallet => ({
         address: wallet.address,
@@ -1066,6 +1051,8 @@ export function Demo() {
   }
 
   function handleResetDemo() {
+    try { sessionStorage.removeItem('tathya_active_screening'); } catch {}
+
     setAddress('');
     setValidationError(null);
     setResult(null);
@@ -1135,20 +1122,22 @@ export function Demo() {
     if (!attestCmd) return;
     try {
       await navigator.clipboard.writeText(attestCmd);
+      toast.success('Copied to clipboard');
       setCopiedAttestCmd(true);
       setTimeout(() => setCopiedAttestCmd(false), 2000);
     } catch {
-      // Clipboard unavailable
+      toast.error('Clipboard unavailable. Select the text to copy it.');
     }
   }
 
   async function handleCopyVerifyEvidenceCmd() {
     try {
       await navigator.clipboard.writeText(verifyEvidenceCmd);
+      toast.success('Copied to clipboard');
       setCopiedVerifyEvidenceCmd(true);
       setTimeout(() => setCopiedVerifyEvidenceCmd(false), 2000);
     } catch {
-      // Clipboard unavailable
+      toast.error('Clipboard unavailable. Select the text to copy it.');
     }
   }
 
@@ -1156,10 +1145,11 @@ export function Demo() {
     if (!reportHash) return;
     try {
       await navigator.clipboard.writeText(reportHash);
+      toast.success('Copied to clipboard');
       setCopiedReportHash(true);
       setTimeout(() => setCopiedReportHash(false), 2000);
     } catch {
-      // Clipboard unavailable
+      toast.error('Clipboard unavailable. Select the text to copy it.');
     }
   }
 
@@ -1493,6 +1483,13 @@ export function Demo() {
 
               {result && (
                 <div className="space-y-6">
+                  <div className="result-title" role="status">
+                    <h2>Screening results</h2>
+                    <code>{result.address.slice(0, 8)}…{result.address.slice(-6)}</code>
+                  </div>
+                  {address.trim().toLowerCase() !== result.address.toLowerCase() && (
+                    <p className="text-sm text-amber-200">These results belong to the previous wallet. Screen the new address to update them.</p>
+                  )}
                   {sessionRestoredBanner && (
                     <div
                       className="rounded-xl p-4 text-xs flex flex-wrap items-center justify-between gap-3 border shadow-sm"
@@ -2765,7 +2762,7 @@ export function Demo() {
           )}
 
           {/* Usage meter */}
-          <div
+          {!guest && <div
             className="mt-8 rounded-xl p-5"
             style={{ background: 'rgba(184,227,220,0.04)', border: '1px solid rgba(184,227,220,0.08)' }}
           >
@@ -2797,7 +2794,7 @@ export function Demo() {
                 }}
               />
             </div>
-          </div>
+          </div>}
         </div>
       </main>
       <footer className="studio-end"><span>{BRAND.name} / Risk intelligence</span><a href={"mailto:"+BRAND.partnerEmail}>Contact support ↗</a></footer>

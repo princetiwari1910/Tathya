@@ -1,7 +1,8 @@
-import { lazy, Suspense } from 'react';
+import { Toaster } from 'sonner';
+import { useLayoutEffect, lazy, Suspense } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Route, Routes, useLocation } from 'react-router-dom';
-import { Landing } from '@/pages/Landing';
+import '@/pages/landing.css';
 import { NotFound } from '@/pages/NotFound';
 import { Navbar } from '@/components/Navbar';
 import { AuthModal } from '@/components/AuthModal';
@@ -10,10 +11,18 @@ import { useLenis } from '@/hooks/useLenis';
 import { useScrollProgress } from '@/hooks/useScrollProgress';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
-const Demo = lazy(() => import('@/pages/Demo').then(m => ({ default: m.Demo })));
+const Landing = lazy(() =>
+  import('@/pages/Landing').then((m) => ({ default: m.Landing })),
+);
+const Demo = lazy(() =>
+  import('@/pages/Demo').then((m) => ({ default: m.Demo })),
+);
 
 function PageTransition({ children }: { children: React.ReactNode }) {
   const reduced = useReducedMotion();
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   return (
     <motion.div
@@ -31,10 +40,14 @@ function DemoFallback() {
   return (
     <div
       className="min-h-screen flex items-center justify-center pt-24 px-6 text-sm"
-      style={{ background: '#070f12', color: '#85f5cc', fontFamily: 'DM Mono, monospace' }}
+      style={{
+        background: '#070f12',
+        color: '#85f5cc',
+        fontFamily: 'DM Mono, monospace',
+      }}
       role="status"
     >
-      Loading demo...
+      Loading Tathya…
     </div>
   );
 }
@@ -46,7 +59,14 @@ function AppRoutes() {
     <AnimatePresence mode="wait">
       <PageTransition key={location.pathname}>
         <Routes location={location}>
-          <Route path="/" element={<Landing />} />
+          <Route
+            path="/"
+            element={
+              <Suspense fallback={<DemoFallback />}>
+                <Landing />
+              </Suspense>
+            }
+          />
           <Route
             path="/demo"
             element={
@@ -83,6 +103,7 @@ export function App() {
         {pathname !== '/' && <Navbar />}
         <AppRoutes />
         <AuthModal />
+        <Toaster theme="dark" position="bottom-right" />
       </MotionConfig>
     </AuthProvider>
   );

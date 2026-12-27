@@ -1,4 +1,23 @@
-import { useState } from 'react';
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
+import { motion, useInView } from 'motion/react';
+import useEmblaCarousel from 'embla-carousel-react';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import type { Swiper as Slider } from 'swiper';
+import 'swiper/css';
+import NumberFlow from '@number-flow/react';
+import { Action } from '@/components/Action';
+import { Pause, Play } from 'lucide-react';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
+import {
+  Component,
+  type ReactNode,
+  lazy,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowUpRight,
@@ -18,7 +37,6 @@ import { highRiskWallet } from '@/fixtures/highRiskWallet';
 import { cleanWallet } from '@/fixtures/cleanWallet';
 import { SNIPPETS, type Lang } from '@/constants/snippets';
 import { BRAND } from '@/constants/brand';
-import './landing.css';
 
 const links = [
   ['How it works', 'how-it-works'],
@@ -77,35 +95,97 @@ const strands = Array.from({ length: 84 }, (_, i) => {
     );
   }).join('');
 });
+const SignalField = lazy(() => import('@/components/SignalField'));
+class RenderGuard extends Component<{
+  children: ReactNode;
+  onError: () => void;
+}> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch() {
+    this.props.onError();
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
 function Artwork() {
+  const host = useRef<HTMLDivElement>(null);
+  const visible = useInView(host);
+  const reduced = useReducedMotion();
+  const [ready, setReady] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [supported, setSupported] = useState(false);
+  useEffect(() => {
+    if (reduced) return;
+    const ctx = document
+      .createElement('canvas')
+      .getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+    setSupported(Boolean(ctx));
+    ctx?.getExtension('WEBGL_lose_context')?.loseContext();
+  }, [reduced]);
+  const animated = supported && !reduced;
+
   return (
-    <div className="orb" aria-hidden="true">
-      <svg viewBox="0 0 640 570">
-        <defs>
-          <linearGradient id="silk" x2="1" y2=".65">
-            <stop stopColor="#158c93" />
-            <stop offset=".35" stopColor="#99ffdc" />
-            <stop offset=".62" stopColor="#1bb7ac" />
-            <stop offset="1" stopColor="#92ffdd" />
-          </linearGradient>
-        </defs>
-        <g fill="none" stroke="url(#silk)" strokeWidth=".95">
-          {strands.map((d, i) => (
-            <path key={i} d={d} opacity={0.45 + 0.45 * Math.abs(i / 42 - 1)} />
-          ))}
-        </g>
-        {[
-          [156, 199],
-          [469, 129],
-          [439, 412],
-          [194, 456],
-        ].map(([cx, cy]) => (
-          <g key={cx} transform={'translate(' + cx + ' ' + cy + ')'}>
-            <circle r="14" fill="#65ffcd22" stroke="#7bffd599" />
-            <circle r="5" fill="#afffe6" />
+    <div className="orb" ref={host}>
+      {animated && (
+        <div className="signal" aria-hidden="true">
+          <RenderGuard onError={() => setSupported(false)}>
+            <Suspense fallback={null}>
+              <SignalField
+                ready={() => setReady(true)}
+                active={visible && !paused}
+              />
+            </Suspense>
+          </RenderGuard>
+        </div>
+      )}
+      {animated && ready && (
+        <button
+          className="pause"
+          aria-label={paused ? 'Play animation' : 'Pause animation'}
+          onClick={() => setPaused(!paused)}
+        >
+          {paused ? <Play size={15} /> : <Pause size={15} />}
+        </button>
+      )}
+      <div
+        aria-hidden="true"
+        className={animated && ready ? 'silk hidden' : 'silk'}
+      >
+        <svg viewBox="0 0 640 570">
+          <defs>
+            <linearGradient id="silk" x2="1" y2=".65">
+              <stop stopColor="#158c93" />
+              <stop offset=".35" stopColor="#99ffdc" />
+              <stop offset=".62" stopColor="#1bb7ac" />
+              <stop offset="1" stopColor="#92ffdd" />
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#silk)" strokeWidth=".95">
+            {strands.map((d, i) => (
+              <path
+                key={i}
+                d={d}
+                opacity={0.45 + 0.45 * Math.abs(i / 42 - 1)}
+              />
+            ))}
           </g>
-        ))}
-      </svg>
+          {[
+            [156, 199],
+            [469, 129],
+            [439, 412],
+            [194, 456],
+          ].map(([cx, cy]) => (
+            <g key={cx} transform={'translate(' + cx + ' ' + cy + ')'}>
+              <circle r="14" fill="#65ffcd22" stroke="#7bffd599" />
+              <circle r="5" fill="#afffe6" />
+            </g>
+          ))}
+        </svg>
+      </div>
     </div>
   );
 }
@@ -123,6 +203,20 @@ function Logo() {
   );
 }
 function Examples() {
+  const reduced = useReducedMotion();
+  const [track, carousel] = useEmblaCarousel({
+    align: 'start',
+    breakpoints: { '(min-width: 761px)': { active: false } },
+  });
+  const [step, setStep] = useState(0);
+  useEffect(() => {
+    if (!carousel) return;
+    const update = () => setStep(carousel.selectedScrollSnap());
+    carousel.on('select', update);
+    return () => {
+      carousel.off('select', update);
+    };
+  }, [carousel]);
   const [sample, setSample] = useState(highRiskWallet);
   return (
     <section id="how-it-works" className="wrap block">
@@ -161,15 +255,17 @@ function Examples() {
             className="score"
             style={{ color: sample.band === 'low' ? '#77efc4' : '#ffad85' }}
           >
-            {sample.score}
+            <NumberFlow value={sample.score} animated={!reduced} />
             <span> / 100</span>
           </div>
           <div className="meter">
             {sample.reasons.map((r, i) => (
-              <i
+              <motion.i
+                initial={false}
+                animate={{ width: r.weight + '%' }}
+                transition={{ duration: reduced ? 0 : 0.48 }}
                 key={r.code}
                 style={{
-                  width: r.weight + '%',
                   background:
                     sample.band === 'low'
                       ? '#77efc4'
@@ -188,19 +284,45 @@ function Examples() {
           ))}
         </div>
       </div>
-      <div className="steps">
-        {steps.map(([Icon, title, body]) => (
-          <article key={title}>
-            <Icon />
-            <h3>{title}</h3>
-            <p>{body}</p>
-          </article>
+      <Action
+        className="sample-action px-0"
+        tone="quiet"
+        to="/demo"
+        state={{ sample: sample.address }}
+      >
+        Inspect this wallet <ArrowUpRight size={17} />
+      </Action>
+      <div className="step-track" ref={track}>
+        <div className="steps">
+          {steps.map(([Icon, title, body], index) => (
+            <article key={title}>
+              <div className="row">
+                <Icon />
+                <code>0{index + 1}</code>
+              </div>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+      <div className="step-nav">
+        {steps.map(([, title], i) => (
+          <button
+            key={title}
+            aria-label={title}
+            aria-pressed={step === i}
+            onClick={() => carousel?.scrollTo(i, reduced)}
+          />
         ))}
       </div>
     </section>
   );
 }
+const langs = Object.keys(SNIPPETS) as Lang[];
 function Api() {
+  const slider = useRef<Slider | null>(null);
+  const reduced = useReducedMotion();
   const [lang, setLang] = useState<Lang>('curl');
   const [status, setStatus] = useState('');
   async function copy() {
@@ -230,6 +352,7 @@ function Api() {
                 key={l}
                 aria-pressed={lang === l}
                 onClick={() => {
+                  slider.current?.slideTo(langs.indexOf(l));
                   setLang(l);
                   setStatus('');
                 }}
@@ -242,17 +365,49 @@ function Api() {
             {status === 'Copied' ? <Check /> : <Copy />}
           </button>
         </div>
-        <pre>{SNIPPETS[lang].code}</pre>
+        <Swiper
+          speed={reduced ? 0 : 280}
+          autoHeight
+          onSwiper={(api) => {
+            slider.current = api;
+          }}
+          onSlideChange={(api) => {
+            setLang(langs[api.activeIndex]);
+            setStatus('');
+          }}
+        >
+          {langs.map((l) => (
+            <SwiperSlide key={l} aria-hidden={l !== lang}>
+              <pre>{SNIPPETS[l].code}</pre>
+            </SwiperSlide>
+          ))}
+        </Swiper>
         <span role="status">{status}</span>
       </div>
     </section>
   );
 }
 export function Landing() {
+  const root = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  useGSAP(
+    () => {
+      if (reduced) return;
+      gsap.from('.copy > *', {
+        y: 18,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.075,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      });
+    },
+    { scope: root, dependencies: [reduced], revertOnUpdate: true },
+  );
   const [open, setOpen] = useState(false);
   const { isAuthenticated, logout, openAuthModal } = useAuth();
   return (
-    <div className="tathya" id="top">
+    <div className="tathya" id="top" ref={root}>
       <header>
         <nav className="wrap row" aria-label="Main">
           <Logo />
@@ -304,9 +459,9 @@ export function Landing() {
                 risk score into evidence your team can review.
               </p>
               <div className="actions">
-                <Link className="cta" to="/demo">
+                <Action className="hero-action" to="/demo">
                   Explore demo <ArrowRight />
-                </Link>
+                </Action>
                 <a className="ghost" href="#developer">
                   <Code2 />
                   View API

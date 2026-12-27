@@ -376,3 +376,118 @@
     font-size: 12px;
   }
 }
+.tathya .orb {
+  aspect-ratio: 640/570;
+  mask-image: none;
+  background-image: none;
+}
+.tathya .signal,
+.tathya .silk {
+  position: absolute;
+  inset: 0;
+}
+.tathya .pause {
+  position: absolute;
+  right: 14%;
+  bottom: 12%;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff30;
+  display: grid;
+  place-items: center;
+  background: #071614cc;
+  color: #adcebf;
+}
+.tathya .pause svg {
+  width: 16px;
+}
+.tathya .hero-action {
+  height: 54px;
+  padding: 0 22px;
+  color: #071614;
+}
+.tathya .hero-action:hover {
+  color: #071614;
+}
+.tathya .sample-action {
+  margin-top: 15px;
+}
+.tathya .step-track {
+  overflow: hidden;
+  margin-top: 56px;
+}
+.tathya .steps {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+}
+.tathya .steps article {
+  flex: 1;
+  align-self: stretch;
+  background: linear-gradient(145deg, #112529, #0b161a);
+  border: 1px solid #ffffff1c;
+  border-radius: 18px;
+  padding: clamp(18px, 2vw, 32px);
+}
+.tathya .steps code {
+  color: #91b6ad;
+  font-size: 13px;
+}
+.tathya .step-nav {
+  display: none;
+}
+.tathya .swiper {
+  min-width: 0;
+  max-width: 100%;
+}
+.tathya .score {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+.tathya .factor {
+  animation: signal-in 0.35s ease-out;
+}
+@keyframes signal-in {
+  from {
+    opacity: 0.4;
+    transform: translateY(4px);
+  }
+}
+@media (max-width: 760px) {
+  .tathya .steps article {
+    flex: 0 0 91%;
+  }
+  .tathya .step-nav {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+  }
+  .tathya .step-nav button {
+    height: 44px;
+    width: 44px;
+    background: transparent;
+    display: grid;
+    place-items: center;
+  }
+  .tathya .step-nav button:before {
+    content: '';
+    width: 100%;
+    height: 3px;
+    background: #375457;
+    border-radius: 2px;
+  }
+  .tathya .step-nav button[aria-pressed='true']:before {
+    background: #85f5cc;
+  }
+  .tathya .hero-action {
+    font-size: 14px;
+    gap: 6px;
+    padding: 0 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tathya .factor {
+    animation: none;
+  }
+}

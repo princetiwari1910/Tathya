@@ -46,14 +46,14 @@
 .eyebrow,
 .sample-title span {
   font:
-    12px "DM Mono",
+    12px 'DM Mono',
     monospace;
   color: #85f5cc;
   text-transform: uppercase;
   letter-spacing: 1.6px;
 }
 .eyebrow:before {
-  content: "";
+  content: '';
   display: inline-block;
   width: 7px;
   height: 7px;
@@ -62,18 +62,18 @@
   box-shadow: 0 0 14px #85f5cc;
   margin-right: 10px;
 }
-.studio [role="tablist"] {
+.studio [role='tablist'] {
   flex-wrap: wrap;
   margin-bottom: 22px;
   border: 0;
   padding: 0;
 }
-.studio [role="tab"] {
+.studio [role='tab'] {
   border-radius: 30px;
   font-size: 14px;
   padding: 0 20px;
 }
-.studio [role="tab"][aria-selected="false"] {
+.studio [role='tab'][aria-selected='false'] {
   box-shadow: inset 0 0 0 1px #ffffff29;
 }
 .studio .screen-box {
@@ -109,7 +109,7 @@
 .studio #wallet::placeholder {
   color: #91a9a8;
 }
-.studio [aria-label="Blockchain network"] {
+.studio [aria-label='Blockchain network'] {
   text-transform: capitalize;
   justify-content: center;
 }
@@ -153,7 +153,7 @@
   border: 1px solid #ffffff22;
 }
 .samples button:hover,
-.samples button[aria-pressed="true"] {
+.samples button[aria-pressed='true'] {
   background: #85f5cc0d;
   border-color: #85f5cc99;
 }
@@ -161,7 +161,7 @@
   display: block;
   color: #9fb4b2;
   font:
-    12px "DM Mono",
+    12px 'DM Mono',
     monospace;
   margin-top: 4px;
 }
@@ -205,7 +205,7 @@
   .samples svg:last-child {
     display: none;
   }
-  .studio .screen-box button[type="submit"] {
+  .studio .screen-box button[type='submit'] {
     padding: 14px;
   }
 }
@@ -238,7 +238,7 @@
     margin: 0;
     font-size: 11px;
   }
-  .studio [role="tab"] {
+  .studio [role='tab'] {
     padding: 0 13px;
   }
   .studio .join {
@@ -251,4 +251,25 @@
     flex: auto;
     width: 100%;
   }
+}
+.result-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 32px;
+  border-top: 1px solid #ffffff20;
+}
+.result-title h2 {
+  font:
+    500 clamp(28px, 3vw, 42px)/1.2 Arial,
+    sans-serif;
+  letter-spacing: -0.05em;
+}
+.result-title code {
+  font:
+    13px 'DM Mono',
+    monospace;
+  color: #85f5cc;
 }
